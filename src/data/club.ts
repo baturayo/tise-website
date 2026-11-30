@@ -14,6 +14,36 @@ export const club = {
   waters: ['Belgian coast', 'Zeeland', 'Amsterdam', 'Türkiye', 'Greece', 'Croatia', 'Mediterranean'],
 } as const;
 
+/**
+ * The club's vision, core values and mission, in the club's own words (sent by the club, Nov 2026).
+ * Only typos are corrected. Each main activity has the kind of activity it is in the 2027 plan, so it
+ * gets the same coloured buoy as there.
+ */
+export const purpose = {
+  vision: [
+    'TISE Club will be creating and maintaining an appreciation of pleasure sailing in a fun, safe and international friendly atmosphere where all levels will feel welcome.',
+    'Club members and friends who share a passion for sailing, enthusiasm for seamanship and an appreciation for a social community that embodies a spirit of graciousness, informality and authenticity.',
+  ],
+  values: [
+    'Respect, honesty, transparency and integrity',
+    'Fostering fellowship and involvement of all members',
+    'Volunteerism for the operation and maintenance of the club',
+  ],
+  mission: [
+    'Promote an appreciation of sailing in a fun, safe and friendly atmosphere',
+    'Create and maintain a friendly club atmosphere where all levels will feel welcome',
+    'Encourage amateur sailing and seamanship for pleasure',
+    'Organize sailing activities, social events for members and facilitate trainings',
+    'Help and guide newcomers to start sailing',
+  ],
+  activities: [
+    { label: 'Sailing cruises', kind: 'sailing' },
+    { label: 'Regattas and races', kind: 'sailing' },
+    { label: 'Trainings', kind: 'learning' },
+    { label: 'Social events', kind: 'social' },
+  ],
+} as const;
+
 export interface Founder {
   name: string;
   years: string;

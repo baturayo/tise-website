@@ -5,6 +5,7 @@ import { toISODate } from './lib/calendar';
 import { pickActive } from './lib/sections';
 import { Hero } from './sections/Hero';
 import { Cabin } from './sections/Cabin';
+import { Bearing } from './sections/Bearing';
 import { Voyage } from './sections/Voyage';
 import { Harbour } from './sections/Harbour';
 import { Logbook } from './sections/Logbook';
@@ -62,6 +63,7 @@ export function App() {
       <main>
         <Hero today={today} motion={!reduced} />
         <Cabin />
+        <Bearing />
         <Voyage today={today} motion={!reduced} />
         <Logbook />
         <Harbour />

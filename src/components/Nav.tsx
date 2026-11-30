@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { publicUrl } from '../lib/paths';
 import { Logo } from './Logo';
 
-/** Everything on the page, top to bottom; used to work out which part is being read. */
-export const sectionIds = ['deck', 'about', 'crew', 'founders', 'voyage', 'join', 'contact'] as const;
+/** Everything on the page, top to bottom; used to work out which part is being read. The founders count as part of the crew. */
+export const sectionIds = ['deck', 'about', 'crew', 'vision', 'voyage', 'join', 'contact'] as const;
 export type SectionId = (typeof sectionIds)[number];
 
 /** The sections listed in the header and the footer. */
 export const navItems: { id: SectionId; label: string }[] = [
   { id: 'about', label: 'Who we are' },
   { id: 'crew', label: 'Crew' },
-  { id: 'founders', label: 'Founders' },
+  { id: 'vision', label: 'Club Vision & Mission' },
   { id: 'voyage', label: '2027 plan' },
   { id: 'contact', label: 'Contact' },
 ];

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { posts } from './blog/data/posts';
+import { purpose } from './data/club';
 import { publicUrl } from './lib/paths';
 import { injectRoot, pages } from './prerender';
 
@@ -24,6 +25,21 @@ describe('the pages, rendered at build time', () => {
       expect(landing).toContain(p.title);
     }
     expect(landing).toContain(`href="${publicUrl('/sailing-blogs/')}"`);
+  });
+
+  it('show the club’s vision and mission, which the menu links to in place of Founders', () => {
+    const landing = pages.find((p) => p.file === 'index.html')!.render();
+    expect(landing).toContain('id="vision"');
+    expect(landing).toContain('Club Vision &amp; Mission');
+    for (const line of [...purpose.vision, ...purpose.values, ...purpose.mission, ...purpose.activities.map((a) => a.label)]) {
+      expect(landing).toContain(line);
+    }
+    const menu = landing.slice(landing.indexOf('<header class="nav'), landing.indexOf('</header>'));
+    expect(menu).toContain('href="#vision"');
+    expect(menu).not.toContain('href="#founders"');
+    // the founders are still on the page, after the crew
+    expect(landing.indexOf('id="crew"')).toBeLessThan(landing.indexOf('id="founders"'));
+    expect(landing.indexOf('id="founders"')).toBeLessThan(landing.indexOf('id="vision"'));
   });
 
   it('include every post on the blog', () => {

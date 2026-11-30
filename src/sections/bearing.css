@@ -1,0 +1,81 @@
+/* ---------- club vision & mission ---------- */
+.bearing {
+  padding: clamp(2rem, 6vh, 4rem) 0 clamp(4rem, 10vh, 6rem);
+  scroll-margin-top: var(--nav-h);
+  /* where "Who we are" ends and the 2027 voyage begins, so the three run on without a seam */
+  background: #0e1b2c;
+}
+.bearing__title {
+  font-size: var(--step-3);
+}
+.bearing__grid {
+  margin-top: clamp(2rem, 5vh, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 3rem clamp(2.5rem, 6vw, 5.5rem);
+}
+.bearing h3 {
+  font-size: var(--step-1);
+}
+.bearing .bearing__sub {
+  margin-top: 2.5rem;
+}
+
+/* the vision: the one big line in this part of the page */
+.bearing__statement {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.45rem, 1rem + 1.3vw, 2.1rem);
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.bearing__people {
+  margin: 1.25rem 0 0;
+  max-width: 58ch;
+  color: var(--mist);
+}
+
+/* core values: three side by side, each under a brass rule like the founders' frame */
+.bearing__values {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.bearing__values li {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(214 178 104 / 0.55);
+  line-height: 1.45;
+}
+
+/* mission: ruled like a page of the log */
+.bearing__aims {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--haze);
+}
+.bearing__aims li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--haze);
+  line-height: 1.45;
+}
+.bearing__activities.legend {
+  margin-top: 1rem;
+}
+
+@media (max-width: 860px) {
+  .bearing__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .bearing__values {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
