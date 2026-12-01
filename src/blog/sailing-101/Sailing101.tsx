@@ -386,7 +386,8 @@ export function Sailing101() {
           </ul>
           <p className="topic__aside">The last of these is about the racing rules, which differ from the COLREGs.</p>
         </section>
-        <PostNav slug={SLUG} />
+        {/* no other post's author on this one */}
+        <PostNav slug={SLUG} authors={false} />
       </main>
       <BlogFooter root={ROOT} credit="Diagrams drawn for this post, simplified and not for navigation." />
     </>

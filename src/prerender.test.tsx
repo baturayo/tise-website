@@ -55,6 +55,12 @@ describe('the pages, rendered at build time', () => {
     expect(block.match(/>In memory</g)).toHaveLength(2);
   });
 
+  it('leave other posts’ authors off the Sailing 101 page', () => {
+    const page = pages.find((p) => p.file === 'sailing-blogs/sailing-101/index.html')!.render();
+    expect(page).toContain('Gibraltar to Las Palmas');
+    expect(page).not.toContain('Ofluoğlu');
+  });
+
   it('include every post on the blog', () => {
     for (const p of posts) expect(pages.map((page) => page.file)).toContain(`sailing-blogs/${p.slug}/index.html`);
   });

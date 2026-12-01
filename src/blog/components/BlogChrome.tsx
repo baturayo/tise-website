@@ -34,8 +34,8 @@ export function BlogHeader({ root, here }: { root: string; here: 'index' | 'post
   );
 }
 
-/** The end of a post: the posts either side of it, and the way back to all of them. */
-export function PostNav({ slug }: { slug: string }) {
+/** The end of a post: the posts either side of it, and the way back to all of them. `authors={false}` leaves their authors off. */
+export function PostNav({ slug, authors = true }: { slug: string; authors?: boolean }) {
   const { newer, older } = neighbours(posts, slug);
   return (
     <nav className="pn" aria-labelledby="pn-title">
@@ -55,9 +55,7 @@ export function PostNav({ slug }: { slug: string }) {
                     <a className={`pn__link pn__link--${rel}`} href={`../${post.slug}/`} rel={rel}>
                       <span className="pn__dir">{dir}</span>
                       <span className="pn__post">{post.title}</span>
-                      <span className="pn__meta">
-                        {post.when}, {post.author}
-                      </span>
+                      <span className="pn__meta">{authors ? `${post.when}, ${post.author}` : post.when}</span>
                     </a>
                   </li>
                 ),
