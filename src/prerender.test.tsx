@@ -43,6 +43,18 @@ describe('the pages, rendered at build time', () => {
     expect(landing.indexOf('id="founders"')).toBeLessThan(landing.indexOf('id="vision"'));
   });
 
+  it('leave Crew out of the menu and the footer: Who we are already leads to the same people', () => {
+    const landing = pages.find((p) => p.file === 'index.html')!.render();
+    const menu = landing.slice(landing.indexOf('<header class="nav'), landing.indexOf('</header>'));
+    const footer = landing.slice(landing.indexOf('<footer'));
+    for (const links of [menu, footer]) {
+      expect(links).toContain('href="#about"');
+      expect(links).not.toContain('href="#crew"');
+    }
+    // the crew list is still on the page, under Who we are
+    expect(landing.indexOf('id="about"')).toBeLessThan(landing.indexOf('id="crew"'));
+  });
+
   it('list the founding members in order, and remember only those who have died', () => {
     const landing = pages.find((p) => p.file === 'index.html')!.render();
     const block = landing.slice(landing.indexOf('id="founders"'), landing.indexOf('id="vision"'));
