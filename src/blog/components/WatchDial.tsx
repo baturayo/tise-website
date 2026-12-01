@@ -51,7 +51,7 @@ export function WatchDial({ log }: { log: LogEntry[] }) {
               d={arc(a + 0.04, b - 0.04, R - W, R)}
             >
               <title>
-                {String(a).padStart(2, '0')}:00–{String(b % 24).padStart(2, '0')}:00, {w.label}
+                {`${String(a).padStart(2, '0')}:00–${String(b % 24).padStart(2, '0')}:00, ${w.label}`}
               </title>
             </path>
           )),

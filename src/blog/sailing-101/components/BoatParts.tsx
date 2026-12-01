@@ -28,7 +28,7 @@ export function BoatParts() {
   return (
     <figure className="parts">
       <svg className="parts__svg" viewBox="40 0 360 290" role="img" aria-labelledby="parts-title">
-        <title id="parts-title">A sailing yacht from the side, with the {part.name.toLowerCase()} picked out</title>
+        <title id="parts-title">{`A sailing yacht from the side, with the ${part.name.toLowerCase()} picked out`}</title>
         <path className="parts__hull" d="M64,194 L372,190 L350,216 C300,224 150,224 96,216 L70,206 Z" />
         <line className="parts__stay" x1={222} y1={30} x2={368} y2={190} />
         <line className="parts__stay" x1={222} y1={26} x2={68} y2={194} />

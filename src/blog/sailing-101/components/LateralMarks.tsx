@@ -20,8 +20,7 @@ export function LateralMarks() {
     <figure className="lat">
       <svg className="lat__svg" viewBox="0 0 360 320" role="img" aria-labelledby="lat-title">
         <title id="lat-title">
-          A buoyed channel between the harbour, at the top, and the open sea. Red cans line the left bank and green cones the right. A yacht in
-          the channel is {leaving ? 'leaving harbour, heading out to sea' : 'coming in from sea'}.
+          {`A buoyed channel between the harbour, at the top, and the open sea. Red cans line the left bank and green cones the right. A yacht in the channel is ${leaving ? 'leaving harbour, heading out to sea' : 'coming in from sea'}.`}
         </title>
         <rect className="lat__water" width={360} height={320} />
         <path className="lat__land" d="M0,0 H98 C88,60 106,120 96,180 C90,222 70,248 38,266 L0,280 Z" />

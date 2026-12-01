@@ -101,7 +101,7 @@ export function CardinalMarks() {
     <figure className="cardinal">
       <svg className="cardinal__svg" viewBox="-170 -170 340 340" role="img" aria-labelledby="cardinal-title">
         <title id="cardinal-title">
-          A danger with a cardinal mark on each side. The {m.name.toLowerCase()} is picked out: the safe water is to the {m.side} of it.
+          {`A danger with a cardinal mark on each side. The ${m.name.toLowerCase()} is picked out: the safe water is to the ${m.side} of it.`}
         </title>
         <rect className="cardinal__water" x={-170} y={-170} width={340} height={340} />
         <path className="cardinal__safe" d={sector} />

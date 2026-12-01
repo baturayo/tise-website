@@ -35,7 +35,7 @@ export function RightOfWay() {
       <div className="row__stage">
         <svg className="row__svg" viewBox="-160 -128 320 256" role="img" aria-labelledby="row-title">
           <title id="row-title">
-            {s.title}: {s.setup}
+            {`${s.title}: ${s.setup}`}
           </title>
           <rect className="row__water" x={-160} y={-128} width={320} height={256} />
           <WindArrow x={-136} y={-96} length={26} />

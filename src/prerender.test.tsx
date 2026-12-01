@@ -19,6 +19,14 @@ describe('the pages, rendered at build time', () => {
     }
   });
 
+  it('describe every diagram in words, not with an empty title', () => {
+    // React renders a <title> made of text and values mixed (`at {angle}°`) empty, so a title must be one string
+    for (const page of pages) {
+      const html = page.render();
+      expect(html.match(/<title[^>]*><\/title>/g), page.file).toBeNull();
+    }
+  });
+
   it('show the newest blog posts on the club’s landing page, linked', () => {
     const landing = pages.find((p) => p.file === 'index.html')!.render();
     for (const p of posts.slice(0, 3)) {

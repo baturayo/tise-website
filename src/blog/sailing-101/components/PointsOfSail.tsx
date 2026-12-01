@@ -122,7 +122,7 @@ export function PointsOfSail() {
     <figure className="pos">
       <svg ref={svg} className="pos__svg" viewBox="-215 -188 430 358" role="img" aria-labelledby="pos-title">
         <title id="pos-title">
-          The points of sail. The yacht is {off}° off the wind, {point.name.toLowerCase()}, on {st.tack} tack.
+          {`The points of sail. The yacht is ${off}° off the wind, ${point.name.toLowerCase()}, on ${st.tack} tack.`}
         </title>
         <path className="pos__nogo" d={`M0,0 L${wedgeA.x},${wedgeA.y} A${R},${R} 0 0 1 ${wedgeB.x},${wedgeB.y} Z`} />
         <circle className="pos__ring" r={R} />

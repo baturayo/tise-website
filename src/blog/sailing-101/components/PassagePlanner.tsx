@@ -20,7 +20,7 @@ export function PassagePlanner() {
     <figure className="plan">
       <svg className="plan__svg" viewBox="0 0 612 124" role="img" aria-labelledby="plan-title">
         <title id="plan-title">
-          Dividers spread {miles} minutes on the latitude scale: {miles} nautical miles.
+          {`Dividers spread ${miles} minutes on the latitude scale: ${miles} nautical miles.`}
         </title>
         <rect className="plan__scale" x={X0} y={78} width={MAX * PER} height={14} />
         {Array.from({ length: MAX + 1 }, (_, i) => (

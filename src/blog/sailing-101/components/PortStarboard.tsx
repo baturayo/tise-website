@@ -17,8 +17,7 @@ export function PortStarboard() {
     <figure className="ps">
       <svg className="ps__svg" viewBox="-150 -100 300 205" role="img" aria-labelledby="ps-title">
         <title id="ps-title">
-          A yacht seen from above, bow up: port is on the left with the red light, starboard on the right with the green. You are facing the{' '}
-          {aft ? 'stern' : 'bow'}, and the wind comes over the {wind} side.
+          {`A yacht seen from above, bow up: port is on the left with the red light, starboard on the right with the green. You are facing the ${aft ? 'stern' : 'bow'}, and the wind comes over the ${wind} side.`}
         </title>
         <g transform={`scale(${S})`}>
           <path className="ps__hull" d={HULL} />

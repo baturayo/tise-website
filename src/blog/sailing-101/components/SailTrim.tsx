@@ -99,7 +99,7 @@ export function SailTrim() {
     <figure className={`trim trim--${flow}`}>
       <svg className="trim__svg" viewBox="0 0 400 230" role="img" aria-labelledby={`${id}-t`}>
         <title id={`${id}-t`}>
-          A sail seen from above in a wind from the left, {SAYS[flow].name.toLowerCase()}, at {angle}° to the wind.
+          {`A sail seen from above in a wind from the left, ${SAYS[flow].name.toLowerCase()}, at ${angle}° to the wind.`}
         </title>
         <defs>
           <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
