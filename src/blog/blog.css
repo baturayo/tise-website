@@ -796,6 +796,9 @@ a {
 
 /* the day's photos: prints laid out on the chart table, each row one height */
 .photos {
+  /* holds each photo's hidden "(open full size)": on a phone, where the strip scrolls sideways, they'd
+     otherwise poke out past the screen's edge and let the whole page slide left and right */
+  position: relative;
   display: grid;
   gap: 1rem;
   margin-top: 1.6rem;
