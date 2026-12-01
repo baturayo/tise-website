@@ -46,20 +46,24 @@ export const purpose = {
 
 export interface Founder {
   name: string;
-  years: string;
+  /** born–died, for the founders the club remembers */
+  years?: string;
   role: string;
-  /** path under /public; the photos come from the club's old website */
+  /** remembered: "In memory" on their card, and their name flies at half-mast */
+  inMemory?: boolean;
+  /** path under /public */
   photo?: string;
-  /** shown when their card is turned over; from the club's old website */
+  /** shown when their card is turned over */
   bio?: string;
 }
 
-/** "Legacy & remembrance": the founding members the club remembers (wording agreed with Serdar Bilgiç). */
+/** The founding members, in the order the club lists them. Aydın's and Ahmet's words were agreed with Serdar Bilgiç. */
 export const founders: Founder[] = [
   {
     name: 'Aydın Erol',
     years: '1957–2017',
     role: 'Founding member',
+    inMemory: true,
     photo: '/founders/aydin-erol.jpg',
     bio: 'We miss our founder and great friend Aydın Erol, who founded TISE Sailing Club with the support of a management board of Serdar Bilgiç, Ahmet Karaman, Yılmaz Özcan and Gürol Aydemir.',
   },
@@ -67,9 +71,12 @@ export const founders: Founder[] = [
     name: 'Ahmet Karaman',
     years: '1969–2022',
     role: 'Founding member',
+    inMemory: true,
     photo: '/founders/ahmet-karaman.jpg',
     bio: 'Ahmet fell in love with sailing in 2008 in Göcek. He then gained his experience on frequent trips along the North Sea coast and in the Mediterranean with his TISE friends. He held an RYA Day Skipper licence, skippered TISE sailing activities and was well known for his advanced navigation skills. He also loved basketball and football, and worked for a global automotive company.',
   },
+  { name: 'Yılmaz Özcan', role: 'Founding member', photo: '/founders/yilmaz-ozcan.jpg' },
+  { name: 'Gürol Aydemir', role: 'Founding member', photo: '/founders/gurol-aydemir.jpg' },
 ];
 
 export interface CrewMember {
@@ -122,7 +129,7 @@ export const crewMembers: CrewMember[] = [
     photo: '/crew/joel.jpg',
     bio: 'Joel started sailing in 2021, learning the sheets on an RYA Competent Crew course on the Baltic Sea, and has since progressed through Day Skipper to Coastal Skipper. He and his family usually charter in the Mediterranean, and are building up experience and shopping for a boat to live aboard in the coming years. He lives in the suburbs of Brussels.',
   },
-  { name: 'John', fullName: 'John Hird' },
+  { name: 'John', fullName: 'John Hird', photo: '/crew/john.jpg' },
   {
     name: 'Sezen',
     fullName: 'Sezen Gürlek',

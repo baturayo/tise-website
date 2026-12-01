@@ -74,8 +74,8 @@ export function Cabin() {
 
         <aside className="founders" id="founders" aria-labelledby="founders-title">
           <div className="founders__head">
-            <h3 id="founders-title">Legacy &amp; remembrance</h3>
-            <p>Founding members of TISE, in loving memory.</p>
+            <h3 id="founders-title">Founding members</h3>
+            <p>The people who started TISE. Aydın and Ahmet, in loving memory.</p>
           </div>
           <ul className="founders__list">
             {founders.map((f) => (
@@ -88,14 +88,14 @@ export function Cabin() {
                     role={f.role}
                     years={f.years}
                     bio={f.bio}
-                    heading="In memory"
-                    halfMast
+                    heading={f.inMemory ? 'In memory' : 'Crew log'}
+                    halfMast={f.inMemory}
                   >
                     <img className="founder__photo" src={publicUrl(f.photo)} alt="" loading="lazy" />
                   </ProfileCard>
                 )}
                 <p className="founder__name">{f.name}</p>
-                <p className="founder__years">{f.years}</p>
+                {f.years && <p className="founder__years">{f.years}</p>}
                 <p className="founder__role">{f.role}</p>
               </li>
             ))}

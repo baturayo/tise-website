@@ -42,6 +42,18 @@ describe('the pages, rendered at build time', () => {
     expect(landing.indexOf('id="founders"')).toBeLessThan(landing.indexOf('id="vision"'));
   });
 
+  it('list the founding members in order, and remember only those who have died', () => {
+    const landing = pages.find((p) => p.file === 'index.html')!.render();
+    const block = landing.slice(landing.indexOf('id="founders"'), landing.indexOf('id="vision"'));
+    expect(block).toContain('>Founding members</h3>');
+    const at = ['Aydın Erol', 'Ahmet Karaman', 'Yılmaz Özcan', 'Gürol Aydemir'].map((n) => block.indexOf(`class="founder__name">${n}<`));
+    expect(at.every((i) => i > 0), at.join()).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    // half-mast and "In memory" for Aydın and Ahmet only
+    expect(block.match(/card__hoist--half/g)).toHaveLength(2);
+    expect(block.match(/>In memory</g)).toHaveLength(2);
+  });
+
   it('include every post on the blog', () => {
     for (const p of posts) expect(pages.map((page) => page.file)).toContain(`sailing-blogs/${p.slug}/index.html`);
   });
