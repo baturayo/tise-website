@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { App } from './App';
 import { BlogIndex } from './blog/index/BlogIndex';
 import { Post } from './blog/post/Post';
+import { Sailing101 } from './blog/sailing-101/Sailing101';
 
 /**
  * The site's pages as built: each HTML file and its content, rendered to HTML at build time
@@ -15,6 +16,7 @@ export const pages: { file: string; render: () => string }[] = [
   { file: 'index.html', render: html(<App />) },
   { file: 'sailing-blogs/index.html', render: html(<BlogIndex />) },
   { file: 'sailing-blogs/gibraltar-to-las-palmas/index.html', render: html(<Post />) },
+  { file: 'sailing-blogs/sailing-101/index.html', render: html(<Sailing101 />) },
 ];
 
 const EMPTY_ROOT = '<div id="root"></div>';

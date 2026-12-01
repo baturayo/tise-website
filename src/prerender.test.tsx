@@ -10,6 +10,7 @@ describe('the pages, rendered at build time', () => {
       'index.html': 'TISE',
       'sailing-blogs/index.html': 'Gibraltar to Las Palmas',
       'sailing-blogs/gibraltar-to-las-palmas/index.html': 'Day by day',
+      'sailing-blogs/sailing-101/index.html': 'Points of sail',
     };
     for (const page of pages) {
       const html = page.render();

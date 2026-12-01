@@ -1,0 +1,1165 @@
+/*
+ * Sailing 101: the classroom post. Same chart paper and ink as the rest of the blog; the diagrams
+ * use chart colours too: shallow-water blue, buff land, buoy red and green, magenta for what you
+ * picked.
+ */
+.s101 {
+  --sea: #e4eff4;
+  --flow: #7db1cf;
+  --port: #cf2f2a;
+  --starboard: #1e8a4c;
+  --cardinal-black: #1d1d1b;
+  --cardinal-yellow: #f0c419;
+  --ok: #1d7a49;
+  --bad: #b3261e;
+}
+
+/* ---------- hero: a photo with the blog's cartouche ---------- */
+.s101-hero__photo {
+  display: block;
+  width: 100%;
+  height: min(86svh, 54rem);
+  min-height: 30rem;
+  object-fit: cover;
+  object-position: 62% 40%;
+}
+@media (max-width: 640px) {
+  .s101-hero__photo {
+    height: 22rem;
+    min-height: 0;
+  }
+}
+
+/* ---------- contents ---------- */
+.s101-toc {
+  list-style: none;
+  padding: 0;
+  margin: 1.8rem 0 1.6rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-body);
+}
+.s101-toc li {
+  border-bottom: 1px solid var(--rule);
+}
+.s101-toc a {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0 0.6rem;
+  padding: 0.6rem 0;
+  text-decoration: none;
+}
+.s101-toc__n {
+  grid-row: span 2;
+  font-weight: 650;
+  color: var(--magenta);
+  font-variant-numeric: tabular-nums;
+}
+.s101-toc__title {
+  font-weight: 600;
+}
+.s101-toc a:hover .s101-toc__title {
+  text-decoration: underline;
+}
+.s101-toc__sub {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- the five parts ---------- */
+.part {
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  border-top: 1px solid var(--rule);
+}
+.part__n {
+  font: 650 0.875rem var(--font-body);
+  color: var(--magenta);
+  letter-spacing: 0.04em;
+}
+.part__head .section-title {
+  margin: 0.2rem 0 0.4rem;
+}
+.part__sub {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.topic {
+  margin-top: 2.6rem;
+}
+.topic__title {
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.topic__lede {
+  margin-top: 0.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.topic > p:not(.topic__lede) {
+  margin-top: 0.8rem;
+}
+.topic__aside {
+  margin-top: 0.9rem;
+  font: 0.9375rem/1.55 var(--font-body);
+  color: var(--ink-soft);
+}
+
+/* terms, set like a glossary */
+.terms {
+  margin-top: 1rem;
+  border-top: 1px solid var(--ink);
+  font: 0.9375rem/1.45 var(--font-body);
+}
+.terms > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.terms dt {
+  font-weight: 650;
+}
+@media (max-width: 480px) {
+  .terms > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* three points, side by side */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  font-family: var(--font-body);
+}
+.cards__item {
+  padding: 0.75rem 0 0;
+  border-top: 2px solid var(--ink);
+}
+.cards__title {
+  font-weight: 650;
+  font-size: 0.9375rem;
+}
+.cards__text {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* a question to think about before opening the answer */
+.think {
+  margin-top: 1rem;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.think summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font: 600 0.9375rem var(--font-body);
+  color: var(--magenta);
+}
+.think[open] summary {
+  border-bottom: 1px solid var(--rule);
+}
+.think > p,
+.think > ul {
+  padding: 0.8rem 1rem 0;
+  margin: 0;
+}
+.think > :last-child {
+  padding-bottom: 1rem;
+}
+.think ul {
+  padding-left: 2.2rem;
+}
+
+/* ---------- controls ---------- */
+.chip,
+.seg button,
+.btn-line,
+.quiz__option {
+  font: 600 0.875rem/1.2 var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+.chip:hover,
+.seg button:hover,
+.btn-line:hover,
+.quiz__option:hover {
+  background: var(--sea);
+}
+.chip[aria-pressed='true'],
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.seg__label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-width: 5.5rem;
+}
+.btn-line.is-right {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.btn-line.is-wrong {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+}
+.btn-text {
+  font: 600 0.875rem var(--font-body);
+  color: var(--magenta);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.2rem;
+  min-height: 40px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn-text:disabled {
+  color: var(--rule);
+  cursor: default;
+  text-decoration: none;
+}
+.range {
+  display: grid;
+  gap: 0.25rem;
+}
+.range__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.range__label output,
+.range__ends {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.range input {
+  width: 100%;
+  accent-color: var(--magenta);
+  min-height: 32px;
+}
+
+/* ---------- every diagram: the drawing, and its panel beside it ---------- */
+.parts,
+.ps,
+.trim,
+.pos,
+.plan,
+.lat,
+.cardinal,
+.row {
+  width: min(100% - 2 * var(--gutter), 62rem);
+  margin: 1.8rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.parts svg,
+.ps svg,
+.trim svg,
+.pos svg,
+.plan svg,
+.lat svg,
+.cardinal svg,
+.row svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rule);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+.ps__side-panel,
+.trim__panel,
+.pos__panel,
+.plan__panel,
+.lat__panel,
+.cardinal__panel,
+.row__panel,
+.parts__side {
+  display: grid;
+  gap: 0.9rem;
+  align-content: center;
+}
+@media (max-width: 760px) {
+  .parts,
+  .ps,
+  .trim,
+  .pos,
+  .lat,
+  .cardinal,
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* the yachts in the diagrams */
+.yacht__hull,
+.motorboat__hull {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.yacht__cockpit {
+  fill: var(--sea);
+}
+.yacht__sail {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.yacht__sail--jib {
+  stroke-width: 2.4;
+}
+.yacht__boom {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2;
+}
+.yacht__mast {
+  fill: var(--ink);
+}
+.yacht__flap {
+  animation: s101-flap 0.35s ease-in-out infinite alternate;
+  transform-origin: 0 -12px;
+}
+@keyframes s101-flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(-1);
+  }
+}
+.motorboat__cabin {
+  fill: var(--sea);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.wind line {
+  stroke: var(--magenta);
+  stroke-width: 2.5;
+}
+.wind path {
+  fill: var(--magenta);
+}
+.wind__label {
+  font-size: 13px;
+  font-weight: 650;
+  fill: var(--magenta);
+}
+
+/* ---------- parts of the boat ---------- */
+.parts__hull {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.parts__stay {
+  stroke: var(--ink-soft);
+  stroke-width: 0.8;
+}
+.parts__part {
+  cursor: pointer;
+}
+.parts__shape {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.parts__part--keel .parts__shape,
+.parts__part--rudder .parts__shape,
+.parts__part--winch .parts__shape {
+  fill: var(--ink);
+}
+.parts__part--bow .parts__shape,
+.parts__part--stern .parts__shape {
+  fill: transparent;
+  stroke: none;
+}
+.parts__line {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.4;
+}
+.parts__part--mast .parts__line,
+.parts__part--boom .parts__line {
+  stroke: var(--ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+.parts__part--halyard .parts__line,
+.parts__part--sheet .parts__line {
+  stroke-dasharray: 3 2;
+}
+.parts__hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+}
+.parts__part.is-active .parts__shape {
+  fill: var(--magenta);
+  fill-opacity: 0.8;
+  stroke: var(--magenta);
+}
+.parts__part.is-active .parts__line {
+  stroke: var(--magenta);
+  stroke-width: 3.6;
+  stroke-dasharray: none;
+}
+.parts__sea {
+  fill: var(--shoal);
+  fill-opacity: 0.55;
+  pointer-events: none;
+}
+.parts__wave {
+  fill: none;
+  stroke: #3a7bb5;
+  stroke-opacity: 0.6;
+  pointer-events: none;
+}
+.parts__label {
+  font-size: 15px;
+  font-weight: 650;
+  fill: var(--magenta);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.parts__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.parts__card {
+  min-height: 7rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--ink);
+}
+.parts__name {
+  font: 500 1.5rem/1.2 var(--font-display);
+}
+.parts__text {
+  margin-top: 0.3rem;
+}
+
+/* ---------- port and starboard ---------- */
+.ps__hull {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+.ps__light--port {
+  fill: var(--port);
+}
+.ps__light--starboard {
+  fill: var(--starboard);
+}
+.ps__side {
+  font-size: 15px;
+  font-weight: 650;
+}
+.ps__side--port {
+  fill: var(--port);
+}
+.ps__side--starboard {
+  fill: var(--starboard);
+}
+.ps__wind-side,
+.ps__yours,
+.ps__end {
+  font-size: 11.5px;
+  fill: var(--ink-soft);
+}
+.ps__wind-side {
+  font-style: italic;
+}
+.ps__wind-label {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--magenta);
+}
+.ps__you {
+  transition: transform 0.6s ease;
+}
+.ps__you circle {
+  fill: var(--gold);
+  stroke: var(--night);
+  stroke-width: 1.5;
+}
+.ps__you path {
+  fill: var(--night);
+}
+.ps__yours {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- sail trim ---------- */
+.trim__flow,
+.trim__eddy {
+  fill: none;
+  stroke: var(--flow);
+  stroke-width: 1.4;
+  stroke-dasharray: 7 6;
+  animation: s101-flow 0.9s linear infinite;
+}
+.trim__eddy {
+  animation-duration: 0.5s;
+}
+@keyframes s101-flow {
+  to {
+    stroke-dashoffset: -13;
+  }
+}
+.trim__sail {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.trim__sail--flap {
+  animation: s101-shiver 0.18s linear infinite alternate;
+}
+@keyframes s101-shiver {
+  to {
+    transform: translateY(1.5px);
+  }
+}
+.trim__luff {
+  fill: var(--ink);
+}
+.trim__tell {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.trim__tell--flutter {
+  animation: s101-shiver 0.12s linear infinite alternate;
+}
+.trim__force {
+  stroke: var(--magenta);
+  stroke-width: 2.6;
+}
+.trim__arrowhead {
+  fill: var(--magenta);
+}
+.trim__note {
+  font-size: 12px;
+  fill: var(--ink-soft);
+}
+.trim__state strong {
+  font-weight: 650;
+}
+.trim--luffing .trim__state strong,
+.trim--stalled .trim__state strong {
+  color: var(--bad);
+}
+.trim--trimmed .trim__state strong {
+  color: var(--ok);
+}
+
+/* ---------- points of sail ---------- */
+.pos__ring {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.pos__nogo {
+  fill: var(--red);
+  fill-opacity: 0.1;
+}
+.pos__nogo-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--red);
+}
+.pos__tick {
+  stroke: var(--ink-soft);
+  stroke-width: 0.8;
+}
+.pos__tack {
+  font-size: 13px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+.pos__course {
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+  pointer-events: none;
+}
+.pos__svg {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pos__hit {
+  fill: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.pos__hit:active {
+  cursor: grabbing;
+}
+.pos__yacht {
+  pointer-events: none;
+}
+.pos__point {
+  font-size: 13px;
+  fill: var(--ink-soft);
+  cursor: pointer;
+}
+.pos__point:hover,
+.pos__point:focus-visible {
+  fill: var(--ink);
+  text-decoration: underline;
+  outline: none;
+}
+.pos__point.is-active {
+  fill: var(--magenta);
+  font-weight: 650;
+}
+.pos__name {
+  font: 500 1.9rem/1.1 var(--font-display);
+}
+.pos__facts {
+  margin-top: -0.6rem;
+  font-weight: 600;
+  color: var(--magenta);
+  font-variant-numeric: tabular-nums;
+}
+.pos__side {
+  color: var(--ink-soft);
+}
+.pos__buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+.pos__event {
+  min-height: 5.5rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-left: 3px solid var(--rule);
+  color: var(--ink-soft);
+}
+.pos__event.is-on {
+  border-left-color: var(--magenta);
+  color: var(--ink);
+}
+
+/* ---------- measure a passage ---------- */
+.plan {
+  grid-template-columns: 1fr;
+}
+.plan__panel {
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+}
+.plan__scale {
+  fill: #fff;
+  stroke: var(--ink);
+}
+.plan__band {
+  fill: var(--ink);
+}
+.plan__tick {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+.plan__num {
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+.plan__dividers line {
+  stroke: var(--pencil);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: all 0.2s ease;
+}
+.plan__dividers circle {
+  fill: var(--pencil);
+}
+.plan__span {
+  font-size: 13px;
+  font-weight: 650;
+  fill: var(--magenta);
+}
+.plan__sum {
+  grid-column: 1 / -1;
+  font: 500 1.5rem/1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.plan__sum strong {
+  color: var(--magenta);
+  font-weight: 600;
+}
+.plan__note {
+  grid-column: 1 / -1;
+  margin-top: -0.5rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 560px) {
+  .plan__panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- lateral marks ---------- */
+.lat__water {
+  fill: var(--sea);
+}
+.lat__land {
+  fill: var(--land);
+  stroke: var(--land-edge);
+  stroke-width: 1;
+}
+.lat__place {
+  font-size: 13px;
+  font-style: italic;
+  fill: var(--ink-soft);
+}
+.lat__can {
+  fill: var(--port);
+  stroke: #7c1714;
+  stroke-width: 1;
+}
+.lat__cone {
+  fill: var(--starboard);
+  stroke: #0d4d29;
+  stroke-width: 1;
+}
+.lat__buoyage line {
+  stroke: var(--magenta);
+  stroke-width: 2;
+}
+.lat__buoyage path {
+  fill: var(--magenta);
+}
+.lat__note {
+  font-size: 11.5px;
+  fill: var(--magenta);
+}
+.lat__boat {
+  transition: transform 0.9s ease;
+}
+.lat__boat path {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.lat__light--port {
+  fill: var(--port);
+}
+.lat__light--starboard {
+  fill: var(--starboard);
+}
+.lat__key {
+  display: grid;
+  gap: 0.4rem;
+}
+.lat__key > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--rule);
+}
+.lat__key dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.lat__key svg {
+  width: 18px;
+  height: 22px;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- cardinal marks ---------- */
+.cardinal__water {
+  fill: var(--sea);
+}
+.cardinal__safe {
+  fill: var(--ok);
+  fill-opacity: 0.13;
+}
+.cardinal__track {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+.cardinal__safe-label {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--ok);
+}
+.cardinal__rock {
+  fill: var(--land);
+  stroke: var(--land-edge);
+}
+.cardinal__danger {
+  font-size: 11px;
+  font-weight: 650;
+  fill: var(--land-edge);
+}
+.cardinal__north path {
+  fill: var(--ink);
+}
+.cardinal__north text {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+.card-mark {
+  cursor: pointer;
+}
+.card-mark__hit {
+  fill: transparent;
+  rx: 6px;
+}
+.card-mark.is-active .card-mark__hit {
+  fill: #fff;
+  stroke: var(--magenta);
+  stroke-width: 1.5;
+}
+.card-mark__band--black {
+  fill: var(--cardinal-black);
+}
+.card-mark__band--yellow {
+  fill: var(--cardinal-yellow);
+}
+.card-mark__staff {
+  stroke: var(--cardinal-black);
+  stroke-width: 2;
+}
+.card-mark__cone {
+  fill: var(--cardinal-black);
+}
+.card-mark__lamp {
+  fill: #c9c9c2;
+}
+.card-mark__lamp.is-lit {
+  fill: #fffbe0;
+  filter: drop-shadow(0 0 4px #ffe680) drop-shadow(0 0 8px #ffd23a);
+}
+.cardinal__name {
+  font: 500 1.5rem/1.2 var(--font-display);
+}
+.cardinal__facts {
+  display: grid;
+  gap: 0.3rem;
+}
+.cardinal__facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.5rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--rule);
+}
+.cardinal__facts dt {
+  font-weight: 650;
+}
+.rhythm {
+  width: 100%;
+  height: auto;
+  background: none !important;
+  box-shadow: none !important;
+}
+.rhythm__night {
+  fill: var(--night);
+}
+.rhythm__flash {
+  fill: #fff2b0;
+}
+.rhythm__now {
+  stroke: var(--magenta);
+  stroke-width: 2;
+  animation: s101-sweep linear infinite;
+}
+@keyframes s101-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(300px);
+  }
+}
+.rhythm__t {
+  font-size: 10px;
+  fill: var(--ink-soft);
+}
+
+/* ---------- who gives way ---------- */
+.row__water {
+  fill: var(--sea);
+}
+.row__course {
+  stroke: var(--ink-soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.row__label {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--sea);
+  stroke-width: 4px;
+}
+.row__kind {
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+.row__ring {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.row__count {
+  font-weight: 650;
+  color: var(--magenta);
+}
+.row__setup {
+  font: 1.125rem/1.45 var(--font-display);
+  margin-top: -0.4rem;
+}
+.row__q {
+  font-weight: 650;
+}
+.row__answers {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: -0.4rem;
+}
+.row__why {
+  min-height: 6.5rem;
+}
+.row__why strong {
+  font-weight: 650;
+}
+.row__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.4rem;
+}
+.row__dots {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 0.15rem;
+}
+.row__dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.row__dot::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+.row__dot.is-right::before {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+.row__dot.is-wrong::before {
+  background: var(--bad);
+  border-color: var(--bad);
+}
+.row__dot.is-here::before {
+  outline: 2px solid var(--magenta);
+  outline-offset: 2px;
+}
+.row__score {
+  font-weight: 600;
+}
+
+/* ---------- knowledge check ---------- */
+.check {
+  background: #fff;
+}
+.quiz {
+  margin-top: 1.4rem;
+  font-family: var(--font-body);
+}
+.quiz__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: q;
+  border-top: 1px solid var(--ink);
+}
+.quiz__item {
+  counter-increment: q;
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.quiz__q {
+  font: 500 1.2rem/1.35 var(--font-display);
+}
+.quiz__q::before {
+  content: counter(q) '. ';
+  color: var(--magenta);
+  font: 650 0.9375rem var(--font-body);
+}
+.quiz__options {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.quiz__option.is-right {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.quiz__option.is-wrong {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+}
+.quiz__option.is-dim {
+  opacity: 0.5;
+}
+.quiz__why {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.quiz__why:empty {
+  display: none;
+}
+.quiz__score {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- next steps and videos ---------- */
+.s101-next {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  font-family: var(--font-body);
+  border-top: 1px solid var(--ink);
+}
+.s101-next li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.s101-next span {
+  display: inline-block;
+  min-width: 5rem;
+  font-weight: 650;
+  color: var(--magenta);
+}
+.s101-plan {
+  display: inline-block;
+  margin: 1.6rem 0 0 1.2rem;
+  font: 600 1rem var(--font-body);
+}
+.s101-videos__title {
+  margin-top: 3rem;
+}
+.s101-videos {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--ink);
+}
+.s101-videos li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.s101-videos__topic {
+  grid-row: span 2;
+  font-weight: 650;
+}
+.s101-videos__channel {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+@media (max-width: 480px) {
+  .s101-videos li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .yacht__flap,
+  .trim__flow,
+  .trim__eddy,
+  .trim__sail--flap,
+  .trim__tell--flutter,
+  .rhythm__now {
+    animation: none;
+  }
+  .ps__you,
+  .lat__boat,
+  .plan__dividers line {
+    transition: none;
+  }
+}

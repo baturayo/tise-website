@@ -26,4 +26,15 @@ export const posts: BlogPost[] = [
     summary:
       'Nine days and about 830 miles down the coast of Morocco to the Canaries: a whale in the Strait, a broken halyard, a fuel stop in Mohammedia with no fuel, and a gale under the trysail. Told from the boat’s logbook, with the wet bits left in.',
   },
+  {
+    slug: 'sailing-101',
+    title: 'Sailing 101',
+    // the classroom's date, from its first slide
+    date: '2017-11-01',
+    when: 'November 2017',
+    published: '2026-12-01',
+    author: 'Serdar Bilgiç',
+    summary:
+      'The TISE classroom for beginners, made interactive: name the parts of a yacht, trim a sail, steer round the wind, measure a passage, read the buoys and decide who gives way. With a quiz at the end.',
+  },
 ];

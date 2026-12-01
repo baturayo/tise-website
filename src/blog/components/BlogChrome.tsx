@@ -74,12 +74,13 @@ export function PostNav({ slug }: { slug: string }) {
   );
 }
 
-export function BlogFooter({ root }: { root: string }) {
+/** `credit` replaces the line about the chart, on a page without one. */
+export function BlogFooter({ root, credit }: { root: string; credit?: string }) {
   return (
     <footer className="bf">
       <p>
-        <a href={root}>TISE Sailing Club</a>, Brussels. Chart drawn from Natural Earth coastlines and bathymetry, in the public
-        domain. Not for navigation.
+        <a href={root}>TISE Sailing Club</a>, Brussels.{' '}
+        {credit ?? 'Chart drawn from Natural Earth coastlines and bathymetry, in the public domain. Not for navigation.'}
       </p>
     </footer>
   );

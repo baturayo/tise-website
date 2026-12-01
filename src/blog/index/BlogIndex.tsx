@@ -21,6 +21,7 @@ function AtlanticThumb() {
 /** Each post's picture on the front page, by slug. */
 const THUMBS: Record<string, () => ReactNode> = {
   'gibraltar-to-las-palmas': () => <AtlanticThumb />,
+  'sailing-101': () => <img className="bi__photo" src="sailing-101/hero-800.jpg" width={800} height={533} alt="" loading="lazy" decoding="async" />,
 };
 
 /** The blog's front page: its posts, newest first. */

@@ -1346,6 +1346,8 @@ html:has(.lightbox[open]) {
   list-style: none;
   padding: 0;
   margin-top: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
 }
 .bi__link {
   display: grid;
@@ -1361,6 +1363,15 @@ html:has(.lightbox[open]) {
 }
 .bi__chart {
   aspect-ratio: 10 / 9;
+}
+/* a post with a photo instead of a chart */
+.bi__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+  object-position: 62% 50%;
 }
 .bi__text {
   display: flex;
