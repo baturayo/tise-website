@@ -244,12 +244,11 @@ export function Hero({ today, motion }: { today: string; motion: boolean }) {
 
         <div className="hero__copy">
           <h1 id="hero-title">{club.name}</h1>
-          <p className="hero__tag">
-            {club.fullName}, sailing together from {club.city} since {club.founded}
-          </p>
+          {/* the club's own words */}
           <p className="hero__lede">
-            Weekends on the Belgian and Dutch coast, a summer flotilla in Türkiye, and good company ashore. Beginners and
-            skippers alike.
+            Based in Brussels, Belgium, TISE Sailing Club brings together sailing enthusiasts of all experience levels, from
+            complete beginners to seasoned sailors in a safe and friendly atmosphere. We share a passion for the sea, sailing,
+            learning and friendship both on and off the water.
           </p>
           <div className="hero__actions">
             <a className="btn btn--primary hero__cta" href="#join">

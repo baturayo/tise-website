@@ -39,6 +39,16 @@ describe('the pages, rendered at build time', () => {
     expect(landing).toContain(`href="${publicUrl('/sailing-blogs/')}"`);
   });
 
+  it('open with the club’s own welcome under its name', () => {
+    const landing = pages.find((p) => p.file === 'index.html')!.render();
+    const hero = landing.slice(landing.indexOf('id="hero-title"'), landing.indexOf('class="hero__actions"'));
+    expect(hero).toContain(
+      'Based in Brussels, Belgium, TISE Sailing Club brings together sailing enthusiasts of all experience levels, from complete beginners to seasoned sailors in a safe and friendly atmosphere. We share a passion for the sea, sailing, learning and friendship both on and off the water.',
+    );
+    expect(hero).not.toContain('Weekends on the Belgian and Dutch coast');
+    expect(hero).not.toContain('hero__tag');
+  });
+
   it('show the club’s vision and mission, which the menu links to in place of Founders', () => {
     const landing = pages.find((p) => p.file === 'index.html')!.render();
     expect(landing).toContain('id="vision"');
