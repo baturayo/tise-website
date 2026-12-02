@@ -41,6 +41,17 @@ export const posts: BlogPost[] = [
       'The TISE classroom for beginners, made interactive: name the parts of a yacht, trim a sail, steer round the wind, measure a passage, read the buoys and decide who gives way. With a quiz at the end.',
   },
   {
+    slug: 'gokova-2017',
+    title: 'Round the Gulf of Gökova',
+    // the first day of the week's plan, from the briefing
+    date: '2017-08-12',
+    when: 'August 2017',
+    published: '2026-12-02',
+    author: 'Serdar Bilgiç',
+    summary:
+      'A week of bays from Bodrum, from the crew’s briefing: step through the plan on the chart, slide through the afternoon wind, see who did what aboard, and anchor stern-to with a line ashore by the numbers.',
+  },
+  {
     slug: 'cyclades-2014',
     title: 'Sailing in the Cyclades',
     // the first day of the charter, from the briefing's cover

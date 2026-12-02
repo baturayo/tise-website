@@ -1,0 +1,1243 @@
+/*
+ * Round the Gulf of Gökova: a briefing on the chart table. The blog's paper, ink and chart magenta;
+ * the diagrams in chart colours: buff land, chart-white water, shallow-water blue at the coast, and
+ * magenta for the plan and whatever you picked.
+ */
+.gk {
+  --sea: #e4eff4;
+  --ok: #1d7a49;
+  --bad: #b3261e;
+  --rope: #b8892a;
+}
+
+/* ---------- the chart of the gulf ---------- */
+.gk-chart {
+  position: relative;
+}
+.gk-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --upp: 1;
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+.gk-chart__sea {
+  fill: var(--paper);
+}
+.gk-chart__grid {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.1;
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+/* drawn through <use>, which doesn't pass vector-effect on: widths are scaled by hand */
+.gk-chart__band {
+  fill: none;
+  stroke: var(--shoal);
+  stroke-opacity: 0.75;
+  stroke-width: calc(var(--upp) * 12px);
+  stroke-linejoin: round;
+}
+.gk-chart__land {
+  fill: var(--land);
+  stroke: var(--land-edge);
+  stroke-width: calc(var(--upp) * 0.9px);
+  stroke-linejoin: round;
+}
+.gk-chart__water {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: calc(var(--upp) * 17px);
+  letter-spacing: 0.06em;
+  fill: #2f6aa0;
+}
+.gk-chart__scale path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: calc(var(--upp) * 3px);
+}
+.gk-chart__scale .gk-chart__scale-half {
+  stroke: var(--paper);
+  stroke-width: calc(var(--upp) * 1.4px);
+}
+.gk-chart__scale text {
+  font-size: calc(var(--upp) * 10.5px);
+  fill: var(--ink-soft);
+  text-anchor: middle;
+  transform: translateY(calc(var(--upp) * -7px));
+}
+.gk-chart .rose__rhumbs line {
+  stroke: none;
+}
+.gk-chart .rose__ring circle,
+.gk-chart .rose__ring line {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.gk-chart .rose__degrees text {
+  fill: var(--magenta);
+  fill-opacity: 0.7;
+  font: 500 7px var(--font-body);
+  text-anchor: middle;
+}
+.gk-chart .rose__points path {
+  stroke: var(--magenta);
+  stroke-width: 0.6;
+  stroke-opacity: 0.6;
+}
+.gk-chart .rose__light {
+  fill: var(--paper);
+}
+.gk-chart .rose__dark {
+  fill: var(--magenta);
+  fill-opacity: 0.55;
+}
+.gk-chart .rose__points circle {
+  fill: var(--magenta);
+}
+
+/* the plan: magenta for the week or the day picked, pencil for the days either side */
+.gk-chart__leg {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gk-chart__leg--plan,
+.gk-chart__leg--now {
+  stroke: var(--magenta);
+  stroke-width: calc(var(--upp) * 2.6px);
+}
+.gk-chart__leg--now {
+  stroke-width: calc(var(--upp) * 3.4px);
+}
+.gk-chart__leg--done {
+  stroke: var(--pencil);
+  stroke-opacity: 0.6;
+  stroke-width: calc(var(--upp) * 1.5px);
+}
+.gk-chart__leg--next {
+  stroke: var(--pencil);
+  stroke-opacity: 0.45;
+  stroke-width: calc(var(--upp) * 1.3px);
+  stroke-dasharray: calc(var(--upp) * 4px) calc(var(--upp) * 4px);
+}
+.gk-chart__day-dot {
+  stroke: var(--paper);
+  stroke-width: 16;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.gk-chart__day-n {
+  font-size: calc(var(--upp) * 11px);
+  font-weight: 700;
+  fill: var(--magenta);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.gk-chart__day--done .gk-chart__day-n,
+.gk-chart__day--next .gk-chart__day-n {
+  fill: var(--ink-soft);
+}
+.gk-chart__day--now .gk-chart__day-dot {
+  stroke: var(--magenta);
+}
+.gk-chart__day--now .gk-chart__day-n {
+  fill: #fff;
+}
+
+.gk-chart__mark {
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.gk-chart__hole {
+  stroke: var(--paper);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.gk-chart__place--other .gk-chart__mark {
+  stroke: var(--ink-soft);
+}
+.gk-chart__place--to .gk-chart__mark {
+  stroke: var(--magenta);
+  stroke-width: 11;
+}
+.gk-chart__name {
+  font-size: calc(var(--upp) * 12.5px);
+  font-weight: 650;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: calc(var(--upp) * 3.5px);
+  stroke-linejoin: round;
+}
+.gk-chart__name--left {
+  text-anchor: end;
+  transform: translate(calc(var(--upp) * -9px), calc(var(--upp) * 4.5px));
+}
+.gk-chart__name--right {
+  text-anchor: start;
+  transform: translate(calc(var(--upp) * 9px), calc(var(--upp) * 4.5px));
+}
+.gk-chart__name--above {
+  text-anchor: middle;
+  transform: translateY(calc(var(--upp) * -10px));
+}
+.gk-chart__name--below {
+  text-anchor: middle;
+  transform: translateY(calc(var(--upp) * 19px));
+}
+.gk-chart__place--other .gk-chart__name {
+  font-style: italic;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+.gk-chart__place--to .gk-chart__name {
+  fill: var(--magenta);
+}
+
+/* ---------- hero: the whole plan, with the blog's cartouche ---------- */
+.gk-hero .cartouche__title {
+  font-size: clamp(2.3rem, 1.5rem + 3vw, 3.5rem);
+}
+.gk-hero .hero__chart {
+  height: min(84svh, 50rem);
+  min-height: 32rem;
+  background: var(--paper);
+}
+@media (max-width: 640px) {
+  .gk-hero .hero__chart {
+    height: 22rem;
+    min-height: 0;
+  }
+  /* on a phone the cartouche sits under the chart: its day numbers would crowd the bays */
+  .gk-hero .gk-chart__day {
+    display: none;
+  }
+}
+
+/* ---------- reading ---------- */
+.gk-toc {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+.gk-toc li {
+  border-bottom: 1px solid var(--rule);
+}
+.gk-toc a {
+  display: block;
+  padding: 0.55rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gk-toc a:hover {
+  text-decoration: underline;
+}
+.gk-toc__n {
+  display: inline-block;
+  min-width: 2.4rem;
+  color: var(--magenta);
+  font-variant-numeric: tabular-nums;
+}
+.gk-part {
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 1rem;
+}
+.gk-part__n {
+  font: 650 0.875rem var(--font-body);
+  color: var(--magenta);
+  letter-spacing: 0.04em;
+}
+.gk-part .section-title {
+  margin: 0.2rem 0 1.2rem;
+}
+.gk-prose > * + * {
+  margin-top: 1rem;
+}
+.gk-prose + .gk-plan,
+.gk-prose + .gk-day,
+.gk-prose + .gk-reef,
+.gk-prose + .gk-crew,
+.gk-prose + .gk-stern,
+.gk-prose + .gk-miles,
+.gk-prose + .gk-cards {
+  margin-top: 2rem;
+}
+.gk-plan + .gk-prose,
+.gk-day + .gk-prose,
+.gk-reef + .gk-prose,
+.gk-crew + .gk-prose,
+.gk-stern + .gk-prose {
+  margin-top: 2.5rem;
+}
+.gk-h3 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+  padding-top: 1.4rem;
+}
+.gk-aside {
+  font: 0.9375rem/1.55 var(--font-body);
+  color: var(--ink-soft);
+}
+.gk-quote {
+  margin: 1.2rem 0;
+  padding: 0.2rem 0 0.2rem 1.2rem;
+  border-left: 2px solid var(--magenta);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  font-style: italic;
+}
+.gk-quote--farewell {
+  font-size: 1.5rem;
+}
+.gk-quote--farewell p + p {
+  margin-top: 0;
+}
+.gk-farewell-en {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.gk-steps {
+  padding-left: 1.4rem;
+}
+.gk-steps li + li {
+  margin-top: 0.5rem;
+}
+
+/* terms, set like a glossary */
+.gk-terms {
+  border-top: 1px solid var(--ink);
+  font: 0.9375rem/1.45 var(--font-body);
+}
+.gk-terms > div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gk-terms dt {
+  font-weight: 650;
+}
+@media (max-width: 480px) {
+  .gk-terms > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* points side by side */
+.gk-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.4rem;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-cards li {
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--ink);
+}
+.gk-cards__title {
+  font-weight: 650;
+  margin-bottom: 0.25rem;
+}
+.gk-cards--wide {
+  width: min(100% - 2 * var(--gutter), 62rem);
+  margin-inline: auto;
+}
+@media (max-width: 720px) {
+  .gk-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gk-pack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-pack__title {
+  font: 650 1rem var(--font-body);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ink);
+}
+.gk-pack ul {
+  padding-left: 1.1rem;
+  margin-top: 0.5rem;
+}
+.gk-pack li + li {
+  margin-top: 0.3rem;
+}
+@media (max-width: 560px) {
+  .gk-pack {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* a question to open */
+.gk-think {
+  border: 1px solid var(--ink);
+  background: #fff;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-think summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--magenta);
+}
+.gk-think[open] summary {
+  border-bottom: 1px solid var(--rule);
+}
+.gk-think ol {
+  padding: 0.8rem 1rem 1rem 2.4rem;
+}
+.gk-think li + li {
+  margin-top: 0.3rem;
+}
+
+/* ---------- controls ---------- */
+.gk .chip,
+.gk-plan__day,
+.gk-quiz__option {
+  font: 600 0.875rem/1.2 var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+.gk .chip:hover,
+.gk-plan__day:hover,
+.gk-quiz__option:hover {
+  background: var(--sea);
+}
+.gk .chip[aria-pressed='true'],
+.gk-plan__day[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.gk .btn-text {
+  font: 600 0.875rem var(--font-body);
+  color: var(--magenta);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.2rem;
+  min-height: 40px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gk .btn-text:disabled {
+  color: var(--rule);
+  cursor: default;
+  text-decoration: none;
+}
+.gk .range {
+  display: grid;
+  gap: 0.25rem;
+}
+.gk .range__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.gk .range__label output {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gk .range input {
+  width: 100%;
+  accent-color: var(--magenta);
+  min-height: 32px;
+}
+
+/* every diagram: the drawing, and its panel */
+.gk-day,
+.gk-reef,
+.gk-stern {
+  width: min(100% - 2 * var(--gutter), 62rem);
+  margin-inline: auto;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-day svg,
+.gk-reef svg,
+.gk-stern svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rule);
+  font-family: var(--font-body);
+}
+
+/* ---------- the plan, a day at a time ---------- */
+.gk-plan {
+  width: min(100% - 2 * var(--gutter), 68rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
+  grid-template-areas: 'days days' 'chart panel';
+  gap: 1rem 2rem;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-plan__days {
+  grid-area: days;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.gk-plan__day {
+  min-width: 44px;
+  padding-inline: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.gk-plan__chart {
+  grid-area: chart;
+  height: clamp(20rem, 42vw, 32rem);
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+.gk-plan__panel {
+  grid-area: panel;
+  align-self: start;
+  display: grid;
+  gap: 0.7rem;
+}
+.gk-plan__when {
+  font-weight: 600;
+  color: var(--magenta);
+}
+.gk-plan__title {
+  margin-top: -0.5rem;
+  font: 500 1.65rem/1.15 var(--font-display);
+}
+.gk-plan__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gk-plan__facts span + span {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.gk-plan__others {
+  color: var(--ink-soft);
+}
+.gk-plan__note {
+  padding: 0.6rem 0.9rem;
+  background: #fff;
+  border-left: 3px solid var(--magenta);
+}
+.gk-plan__note-title {
+  font-weight: 650;
+}
+.gk-plan__pos {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gk-plan__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.3rem;
+}
+@media (max-width: 860px) {
+  .gk-plan {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'days' 'chart' 'panel';
+  }
+  .gk-plan__chart {
+    height: 21rem;
+  }
+}
+
+/* ---------- miles between ---------- */
+.gk-miles {
+  width: min(100% - 2 * var(--gutter), var(--measure));
+  margin-inline: auto;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-miles__picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem 1rem;
+}
+.gk-miles__pick {
+  display: grid;
+  gap: 0.2rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.gk-miles__pick select {
+  font: 500 0.9375rem var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  min-height: 40px;
+}
+.gk-miles__answer {
+  flex: 1 1 12rem;
+  padding-bottom: 0.45rem;
+}
+.gk-miles__answer strong {
+  color: var(--magenta);
+  font-weight: 650;
+}
+/* sideways on a phone, inside its own box */
+.gk-miles__scroll {
+  position: relative;
+  overflow-x: auto;
+  margin-top: 1.2rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.gk-miles__table {
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.4rem;
+}
+.gk-miles__table th,
+.gk-miles__table td {
+  padding: 0.25rem 0.4rem;
+  text-align: center;
+}
+.gk-miles__table thead th {
+  vertical-align: bottom;
+  font-weight: 600;
+  height: 7rem;
+}
+.gk-miles__table thead th span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+.gk-miles__table tbody th {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.gk-miles__table tbody td {
+  min-width: 2.2rem;
+  border: 1px solid var(--rule);
+}
+.gk-miles__table tbody td:empty {
+  border: 0;
+}
+.gk-miles__table .is-on {
+  color: var(--magenta);
+}
+.gk-miles__table .is-path {
+  background: #f6e6ef;
+}
+.gk-miles__table .is-picked {
+  background: var(--magenta);
+  color: #fff;
+  font-weight: 700;
+}
+.gk-miles__note {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- the Gökova day ---------- */
+.gk-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+.gk-day__sky {
+  fill: #eef5f9;
+}
+.gk-day__sky.is-night {
+  fill: #dfe5ee;
+}
+.gk-day__night {
+  fill: var(--night);
+  fill-opacity: 0.07;
+}
+.gk-day__arc {
+  fill: none;
+  stroke: #d7a400;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+.gk-day__sun {
+  fill: var(--gold);
+  stroke: #d7a400;
+  stroke-width: 1.5;
+}
+.gk-day__horizon,
+.gk-day__base {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.gk-day__wind {
+  fill: var(--magenta);
+  fill-opacity: 0.14;
+  stroke: var(--magenta);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.gk-day__wind-label {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--magenta);
+}
+.gk-day__note {
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+.gk-day__tick {
+  stroke: var(--ink);
+}
+.gk-day__hour {
+  font-size: 11px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gk-day__now {
+  stroke: var(--magenta);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.gk-day__now-label {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--magenta);
+  font-variant-numeric: tabular-nums;
+}
+.gk-day__compass circle {
+  fill: #fff;
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+.gk-day__compass .gk-day__compass-label {
+  font-weight: 500;
+}
+.gk-day__compass text {
+  font-size: 10px;
+  font-weight: 650;
+  fill: var(--ink-soft);
+}
+.gk-day__spread {
+  fill: var(--magenta);
+  fill-opacity: 0.18;
+}
+.gk-day__compass line {
+  stroke: var(--magenta);
+  stroke-width: 2.5;
+}
+.gk-day__compass path:not(.gk-day__spread) {
+  fill: var(--magenta);
+}
+.gk-day__panel {
+  display: grid;
+  gap: 0.9rem;
+}
+.gk-day__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.gk-day__read {
+  min-height: 9.5rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-left: 3px solid var(--magenta);
+}
+.gk-day__phase {
+  font: 500 1.5rem/1.2 var(--font-display);
+}
+.gk-day__wind-now {
+  margin-top: 0.4rem;
+}
+.gk-day__aside {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- how much sail ---------- */
+.gk-reef__mast,
+.gk-reef__boom {
+  stroke: var(--ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+.gk-reef__sail {
+  fill: #fff;
+  stroke: var(--navy);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.gk-reef__points {
+  stroke: var(--navy);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.gk-reef__furl {
+  fill: #dfe7f2;
+  stroke: var(--navy);
+  stroke-width: 1.2;
+}
+.gk-reef__label {
+  font-size: 13px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+.gk-reef__band {
+  fill: #e8eef4;
+}
+.gk-reef__band.is-odd {
+  fill: #d9e3ec;
+}
+.gk-reef__band.is-now {
+  fill: var(--magenta);
+  fill-opacity: 0.25;
+}
+.gk-reef__force {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-soft);
+}
+.gk-reef__bracket {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 1.4;
+}
+.gk-reef__gokova {
+  font-size: 12px;
+  font-weight: 650;
+  fill: var(--magenta);
+}
+.gk-reef__rule {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.gk-reef__rule-label {
+  font-size: 11px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+.gk-reef__axis {
+  stroke: var(--ink);
+}
+.gk-reef__kn {
+  font-size: 11px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gk-reef__now {
+  stroke: var(--magenta);
+  stroke-width: 2.5;
+}
+.gk-reef__dot {
+  fill: var(--magenta);
+}
+.gk-reef__figs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+.gk-reef__scale-svg {
+  align-self: center;
+}
+@media (max-width: 640px) {
+  .gk-reef__figs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gk-reef .gk-reef__sail-svg {
+    width: min(100%, 12rem);
+    justify-self: center;
+  }
+}
+.gk-reef__panel {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1rem 2rem;
+  align-items: center;
+}
+.gk-reef__read strong {
+  font-weight: 650;
+  color: var(--magenta);
+}
+@media (max-width: 640px) {
+  .gk-reef__panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- who does what ---------- */
+.gk-crew {
+  width: min(100% - 2 * var(--gutter), 62rem);
+  margin-inline: auto;
+  font: 0.9375rem/1.5 var(--font-body);
+}
+.gk-crew__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.gk-crew__sum {
+  margin-top: 0.8rem;
+  min-height: 3em;
+  font-weight: 600;
+}
+.gk-crew__jobs {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 1.4rem;
+}
+.gk-crew__job {
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--ink);
+  transition: opacity 0.25s ease;
+}
+.gk-crew__job.is-on {
+  border-top-color: var(--magenta);
+}
+.gk-crew__job.is-off {
+  opacity: 0.38;
+}
+.gk-crew__name {
+  font: 500 1.25rem/1.25 var(--font-display);
+}
+.gk-crew__name span {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.gk-crew__text {
+  margin-top: 0.3rem;
+}
+.gk-crew__who {
+  margin-top: 0.4rem;
+  font-weight: 650;
+}
+.gk-crew__who .is-them {
+  color: var(--magenta);
+}
+
+/* ---------- stern-to ---------- */
+.gk-stern {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'svg svg' 'steps panel';
+  gap: 1.4rem 2.5rem;
+}
+.gk-stern__svg {
+  grid-area: svg;
+}
+.gk-stern__steps {
+  grid-area: steps;
+}
+.gk-stern__panel {
+  grid-area: panel;
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+}
+@media (max-width: 760px) {
+  .gk-stern {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'svg' 'steps' 'panel';
+  }
+}
+.gk-stern__water {
+  fill: var(--sea);
+}
+.gk-stern__land {
+  fill: var(--land);
+  stroke: var(--land-edge);
+  stroke-width: 1;
+}
+.gk-stern__tree circle {
+  fill: #7c9a5a;
+  stroke: #4f6a35;
+}
+.gk-stern__tree .gk-stern__trunk {
+  fill: #6b4f2a;
+  stroke: none;
+}
+.gk-stern__note {
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+.gk-stern__note--anchor {
+  font-weight: 650;
+  fill: var(--ink);
+}
+.gk-stern__start {
+  fill: var(--magenta);
+  fill-opacity: 0.07;
+  stroke: var(--magenta);
+  stroke-opacity: 0.5;
+  stroke-dasharray: 3 3;
+}
+.gk-stern__spot {
+  fill: none;
+  stroke: var(--magenta);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+}
+.gk-stern__anchor path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.gk-stern__anchor circle {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.gk-stern__chain {
+  stroke: var(--pencil);
+  stroke-width: 2;
+  stroke-dasharray: 3 1.5;
+}
+.gk-stern__line {
+  fill: none;
+  stroke: var(--rope);
+  stroke-width: 2;
+}
+.gk-stern__boat {
+  transition: transform 0.9s ease;
+}
+.gk-stern.is-still .gk-stern__boat {
+  transition: none;
+}
+.gk-stern__hull {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.gk-stern__mast {
+  fill: var(--ink);
+}
+.gk-stern__cockpit {
+  stroke: var(--ink-soft);
+  stroke-width: 4;
+  stroke-opacity: 0.25;
+}
+.gk-stern__axis,
+.gk-stern__tick {
+  stroke: var(--ink);
+}
+.gk-stern__m {
+  font-size: 11px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.gk-stern__list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+.gk-stern__list li {
+  border-bottom: 1px solid var(--rule);
+}
+.gk-stern__step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.35rem 0.2rem;
+  font: 600 0.9375rem var(--font-body);
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.gk-stern__step:hover {
+  background: var(--sea);
+}
+.gk-stern__step[aria-pressed='true'] {
+  color: var(--magenta);
+}
+.gk-stern__n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.gk-stern__step[aria-pressed='true'] .gk-stern__n {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
+}
+.gk-stern__text {
+  margin-top: 0.9rem;
+  min-height: 8.5rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff;
+  border-left: 3px solid var(--magenta);
+}
+.gk-stern__nav {
+  display: flex;
+  justify-content: space-between;
+}
+.gk-stern__ranges {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1.2rem;
+}
+@media (max-width: 420px) {
+  .gk-stern__ranges {
+    grid-template-columns: 1fr;
+  }
+}
+.gk-stern__sums {
+  border-top: 1px solid var(--ink);
+}
+.gk-stern__sums > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.8rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gk-stern__sums dt {
+  font-weight: 650;
+}
+.gk-stern__sums .is-warn dd {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* ---------- words ---------- */
+.gk-quiz {
+  font-family: var(--font-body);
+}
+.gk-quiz__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: q;
+  border-top: 1px solid var(--ink);
+}
+.gk-quiz__item {
+  counter-increment: q;
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.gk-quiz__q {
+  font: 500 1.2rem/1.35 var(--font-display);
+}
+.gk-quiz__q::before {
+  content: counter(q) '. ';
+  color: var(--magenta);
+  font: 650 0.9375rem var(--font-body);
+}
+.gk-quiz__options {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.gk-quiz__option.is-right {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.gk-quiz__option.is-wrong {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+}
+.gk-quiz__option.is-dim {
+  opacity: 0.5;
+}
+.gk-quiz__why {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.gk-quiz__why:empty {
+  display: none;
+}
+.gk-quiz__score {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- on a narrow screen, the diagrams go one above the other ---------- */
+@media (max-width: 760px) {
+  .gk-day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* on a phone the drawings are half size: their words are drawn bigger, to read at about 11px */
+@media (max-width: 560px) {
+  .gk-day__note,
+  .gk-day__hour,
+  .gk-reef__force,
+  .gk-reef__kn,
+  .gk-reef__rule-label,
+  .gk-stern__note,
+  .gk-stern__m {
+    font-size: 12.5px;
+  }
+  .gk-day__wind-label,
+  .gk-day__now-label,
+  .gk-reef__gokova,
+  .gk-reef__label {
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- less motion (also with ?reduced-motion, which sets gk--still) ---------- */
+.gk--still .gk-stern__boat,
+.gk--still .gk-crew__job {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gk-stern__boat,
+  .gk-crew__job {
+    transition: none;
+  }
+}

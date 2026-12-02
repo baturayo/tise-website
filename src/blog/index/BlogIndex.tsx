@@ -36,6 +36,20 @@ const THUMBS: Record<string, () => ReactNode> = {
       decoding="async"
     />
   ),
+  'gokova-2017': () => (
+    <img
+      className="bi__photo"
+      src="gokova-2017/hero-800.jpg"
+      srcSet="gokova-2017/hero-800.jpg 800w, gokova-2017/hero-1600.jpg 1600w"
+      sizes="(max-width: 760px) 100vw, 40vw"
+      width={800}
+      height={533}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      style={{ objectPosition: '50% 50%' }}
+    />
+  ),
 };
 
 /** The blog's front page: its posts, newest first. */

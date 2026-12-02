@@ -4,6 +4,7 @@ import { App } from './App';
 import { BlogIndex } from './blog/index/BlogIndex';
 import { Post } from './blog/post/Post';
 import { Sailing101 } from './blog/sailing-101/Sailing101';
+import { Gokova2017 } from './blog/gokova-2017/Gokova2017';
 import { Cyclades } from './blog/cyclades-2014/Cyclades';
 
 /**
@@ -18,6 +19,7 @@ export const pages: { file: string; render: () => string }[] = [
   { file: 'sailing-blogs/index.html', render: html(<BlogIndex />) },
   { file: 'sailing-blogs/gibraltar-to-las-palmas/index.html', render: html(<Post />) },
   { file: 'sailing-blogs/sailing-101/index.html', render: html(<Sailing101 />) },
+  { file: 'sailing-blogs/gokova-2017/index.html', render: html(<Gokova2017 />) },
   { file: 'sailing-blogs/cyclades-2014/index.html', render: html(<Cyclades />) },
 ];
 

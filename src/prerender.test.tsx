@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { posts } from './blog/data/posts';
+import { neighbours, newestFirst } from './blog/lib/posts';
 import { purpose } from './data/club';
 import { publicUrl } from './lib/paths';
 import { injectRoot, pages } from './prerender';
@@ -11,6 +12,7 @@ describe('the pages, rendered at build time', () => {
       'sailing-blogs/index.html': 'Gibraltar to Las Palmas',
       'sailing-blogs/gibraltar-to-las-palmas/index.html': 'Day by day',
       'sailing-blogs/sailing-101/index.html': 'Points of sail',
+      'sailing-blogs/gokova-2017/index.html': 'Stern-to, with a line ashore',
       'sailing-blogs/cyclades-2014/index.html': 'The plan, day by day',
     };
     for (const page of pages) {
@@ -30,7 +32,7 @@ describe('the pages, rendered at build time', () => {
 
   it('show the newest blog posts on the club’s landing page, linked', () => {
     const landing = pages.find((p) => p.file === 'index.html')!.render();
-    for (const p of posts.slice(0, 3)) {
+    for (const p of newestFirst(posts).slice(0, 3)) {
       expect(landing).toContain(`href="${publicUrl(`/sailing-blogs/${p.slug}/`)}"`);
       expect(landing).toContain(p.title);
     }
@@ -82,11 +84,14 @@ describe('the pages, rendered at build time', () => {
     expect(page).not.toContain('Ofluoğlu');
   });
 
-  it('leave other posts’ authors off the Sailing in the Cyclades page', () => {
-    const page = pages.find((p) => p.file === 'sailing-blogs/cyclades-2014/index.html')!.render();
-    expect(page).toContain('Sailing 101');
-    expect(page).not.toContain('Ofluoğlu');
-  });
+  for (const post of posts.filter((p) => !p.author.includes('Ofluoğlu'))) {
+    it(`leave other posts’ authors off ${post.title}, and show the posts either side`, () => {
+      const page = pages.find((p) => p.file === `sailing-blogs/${post.slug}/index.html`)!.render();
+      const { newer, older } = neighbours(posts, post.slug);
+      for (const next of [newer, older]) if (next) expect(page).toContain(next.title);
+      expect(page).not.toContain('Ofluoğlu');
+    });
+  }
 
   it('call the blog TISE Sailing Academy & Notes, in the menus and on its pages', () => {
     const name = 'TISE Sailing Academy &amp; Notes';
