@@ -1,4 +1,5 @@
 import { ContactForm, contactFormReady } from '../components/ContactForm';
+import { JoinTise } from '../components/JoinTise';
 import { club } from '../data/club';
 import { publicUrl } from '../lib/paths';
 import './harbour.css';
@@ -21,13 +22,16 @@ export function Harbour() {
             Never been on a boat, or already holding a skipper licence? There is a place for you on board. Join one of
             our activities, meet the crew and try sailing.
           </p>
-          {!contactFormReady && (
-            <div className="harbour__actions">
+          <div className="harbour__actions">
+            {/* the join form emails the club like the contact form, so it needs the same key */}
+            {contactFormReady ? (
+              <JoinTise />
+            ) : (
               <a className="btn btn--primary" href={club.instagram} target="_blank" rel="noopener noreferrer">
                 Message us on Instagram
               </a>
-            </div>
-          )}
+            )}
+          </div>
         </div>
         {contactFormReady && <ContactForm />}
       </div>

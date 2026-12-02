@@ -81,6 +81,7 @@
   font-weight: 600;
 }
 .contact input,
+.contact select,
 .contact textarea {
   display: block;
   width: 100%;
@@ -98,7 +99,14 @@
 .contact textarea::placeholder {
   color: rgb(243 247 255 / 0.5);
 }
+.contact select option {
+  color: initial;
+}
+.contact input::placeholder {
+  color: rgb(243 247 255 / 0.4);
+}
 .contact input:focus-visible,
+.contact select:focus-visible,
 .contact textarea:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
@@ -145,6 +153,73 @@
 .contact--sent p + p {
   margin-top: 0.4rem;
   color: var(--mist);
+}
+
+/* ---------- Join TISE: the form in a pop-up ---------- */
+.join {
+  width: min(100% - 2rem, 26rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foam);
+  overflow: auto;
+}
+.join::backdrop {
+  background: rgb(9 18 38 / 0.8);
+}
+html:has(.join[open]) {
+  overflow: hidden;
+}
+.join__panel {
+  background: #0b1427;
+}
+.join__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+/* .join: the pop-up sits inside the section, whose big heading style would otherwise apply */
+.join .join__title {
+  max-width: none;
+  font-size: var(--step-2);
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #fff;
+}
+.join__close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -0.6rem -0.6rem 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--foam);
+  font: 400 1.75rem/1 var(--font-body);
+  cursor: pointer;
+}
+.join__close:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.join__close:focus-visible {
+  outline: 2px solid var(--gold);
+}
+.join__lede {
+  margin: 0.35rem 0 1.1rem;
+  color: var(--mist);
+}
+.join__hint {
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--mist);
+}
+.join__done {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
 }
 
 @media (max-width: 560px) {

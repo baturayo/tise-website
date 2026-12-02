@@ -49,6 +49,11 @@ export async function sendContact(
     from_name: 'TISE Sailing Club website',
     botcheck: false,
   };
+  return postForm(body, fetchFn);
+}
+
+/** Sends one form's fields to Web3Forms, which emails them to the club. */
+export async function postForm(body: Record<string, unknown>, fetchFn: typeof fetch = fetch): Promise<ContactResult> {
   let response: Response;
   try {
     response = await fetchFn(CONTACT_ENDPOINT, {
