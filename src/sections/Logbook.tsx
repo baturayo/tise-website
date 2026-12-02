@@ -1,4 +1,4 @@
-import { posts } from '../blog/data/posts';
+import { blogName, posts } from '../blog/data/posts';
 import { newestFirst } from '../blog/lib/posts';
 import { publicUrl } from '../lib/paths';
 import './logbook.css';
@@ -11,13 +11,13 @@ export function Logbook() {
     <section className="logbook" id="blog" aria-labelledby="logbook-title">
       <div className="logbook__inner wrap">
         <div className="logbook__intro">
-          <h2 id="logbook-title">From the sailing blog</h2>
+          <h2 id="logbook-title">From {blogName}</h2>
           <p>
             Members write up their passages, races and weekends afloat from the boat’s logbook: where we went, what broke,
             and what we learned on the way.
           </p>
           <a className="btn btn--ghost" href={publicUrl('/sailing-blogs/')}>
-            All blog posts
+            All posts
           </a>
         </div>
         <ul className="logbook__posts">

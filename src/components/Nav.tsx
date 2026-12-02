@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { blogName } from '../blog/data/posts';
 import { publicUrl } from '../lib/paths';
 import { Logo } from './Logo';
 
@@ -61,7 +62,7 @@ export function Nav({ active }: { active: SectionId }) {
               </li>
             ))}
             <li>
-              <a href={publicUrl('/sailing-blogs/')}>Blog</a>
+              <a href={publicUrl('/sailing-blogs/')}>{blogName}</a>
             </li>
           </ul>
           <a className="btn btn--primary nav__menu-cta" href="#join" onClick={() => setOpen(false)}>

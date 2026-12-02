@@ -3,7 +3,7 @@ import { BlogFooter, BlogHeader } from '../components/BlogChrome';
 import { ChartDefs, PassageChart, fullChart } from '../components/PassageChart';
 import { logbook } from '../data/logbook';
 import { ports } from '../data/passage';
-import { posts } from '../data/posts';
+import { blogName, posts } from '../data/posts';
 import { buildTrack, timeline } from '../lib/passage';
 import { newestFirst } from '../lib/posts';
 import { useReducedMotion } from '../../hooks/motion';
@@ -32,8 +32,8 @@ export function BlogIndex() {
       <BlogHeader root={ROOT} here="index" />
       <main id="main" className="bi">
         <div className="bi__head">
-          <h1 className="bi__title">Sailing blog</h1>
-          <p className="bi__sub">Passages, races and weekends afloat, written up by TISE members.</p>
+          <h1 className="bi__title">{blogName}</h1>
+          <p className="bi__sub">Sailing classes, passages, races and weekends afloat, written up by TISE members.</p>
         </div>
         <ol className="bi__posts">
           {newestFirst(posts).map((p) => (

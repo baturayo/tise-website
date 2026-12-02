@@ -1,3 +1,4 @@
+import { blogName } from '../data/posts';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ScrollTrigger, useReducedMotion } from '../../hooks/motion';
 import { useCountWhenSeen } from '../../hooks/useCountWhenSeen';
@@ -228,7 +229,7 @@ export function Post() {
             label="Chart of the passage from Gibraltar along the coast of Morocco to Gran Canaria, with every position from the log."
           />
           <div className="cartouche">
-            <p className="cartouche__kicker">TISE sailing blog</p>
+            <p className="cartouche__kicker">{blogName}</p>
             <h1 id="post-title" className="cartouche__title">
               Gibraltar to Las&nbsp;Palmas
             </h1>

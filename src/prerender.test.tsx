@@ -81,6 +81,21 @@ describe('the pages, rendered at build time', () => {
     expect(page).not.toContain('Ofluoğlu');
   });
 
+  it('call the blog TISE Sailing Academy & Notes, in the menus and on its pages', () => {
+    const name = 'TISE Sailing Academy &amp; Notes';
+    const render = (file: string) => pages.find((p) => p.file === file)!.render();
+    const landing = render('index.html');
+    const menu = landing.slice(landing.indexOf('<header class="nav'), landing.indexOf('</header>'));
+    const footer = landing.slice(landing.indexOf('<footer'));
+    const logbook = landing.slice(landing.indexOf('id="blog"'), landing.indexOf('<footer'));
+    for (const part of [menu, footer, logbook]) expect(part).toContain(name);
+    expect(render('sailing-blogs/index.html')).toMatch(new RegExp(`<h1[^>]*>${name}</h1>`));
+    for (const page of pages) {
+      const html = page.render();
+      expect(html, page.file).not.toMatch(/sailing blog\b|>Blog</i);
+    }
+  });
+
   it('include every post on the blog', () => {
     for (const p of posts) expect(pages.map((page) => page.file)).toContain(`sailing-blogs/${p.slug}/index.html`);
   });

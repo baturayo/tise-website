@@ -1,4 +1,4 @@
-import { posts } from '../data/posts';
+import { blogName, posts } from '../data/posts';
 import { neighbours } from '../lib/posts';
 
 /**
@@ -19,7 +19,7 @@ export function BlogHeader({ root, here }: { root: string; here: 'index' | 'post
         </a>
         {here === 'index' ? (
           <a className="bh__blog" href="./" aria-current="page">
-            Sailing blog
+            {blogName}
           </a>
         ) : (
           <a className="bh__blog bh__blog--back" href="../">
@@ -41,7 +41,7 @@ export function PostNav({ slug, authors = true }: { slug: string; authors?: bool
     <nav className="pn" aria-labelledby="pn-title">
       <div className="pn__inner">
         <h2 id="pn-title" className="pn__title">
-          More from the sailing blog
+          More from {blogName}
         </h2>
         {newer || older ? (
           <ul className="pn__pair">
@@ -62,7 +62,7 @@ export function PostNav({ slug, authors = true }: { slug: string; authors?: bool
             )}
           </ul>
         ) : (
-          <p className="pn__empty">This is the first post on the blog. The next one is still at sea.</p>
+          <p className="pn__empty">This is the first post here. The next one is still at sea.</p>
         )}
         <a className="pn__all" href="../">
           All posts

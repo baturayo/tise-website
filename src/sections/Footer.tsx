@@ -1,3 +1,4 @@
+import { blogName } from '../blog/data/posts';
 import { LogoFull } from '../components/Logo';
 import { navItems } from '../components/Nav';
 import { calendarYear } from '../data/calendar';
@@ -29,7 +30,7 @@ export function Footer() {
                 </li>
               ))}
             <li>
-              <a href={publicUrl('/sailing-blogs/')}>Sailing blog</a>
+              <a href={publicUrl('/sailing-blogs/')}>{blogName}</a>
             </li>
             <li>
               <a href="#join">Join the club</a>

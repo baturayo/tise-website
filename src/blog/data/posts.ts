@@ -2,6 +2,9 @@
  * The blog's posts. Each one lives in its own folder under sailing-blogs/, named by its slug, and
  * needs an entry here so the blog's front page and the other posts can link to it.
  */
+/** The blog's name, wherever it is shown. */
+export const blogName = 'TISE Sailing Academy & Notes';
+
 export interface BlogPost {
   slug: string;
   title: string;

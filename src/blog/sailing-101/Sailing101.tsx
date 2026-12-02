@@ -1,3 +1,4 @@
+import { blogName } from '../data/posts';
 import { useRef, type ReactNode } from 'react';
 import { events2027 } from '../../data/calendar';
 import { useCountWhenSeen } from '../../hooks/useCountWhenSeen';
@@ -97,7 +98,7 @@ export function Sailing101() {
             alt="A cruising yacht under full sail on a deep blue sea, her crew in the cockpit and a hilly coast behind."
           />
           <div className="cartouche">
-            <p className="cartouche__kicker">TISE sailing blog · Classroom</p>
+            <p className="cartouche__kicker">{blogName} · Classroom</p>
             <h1 id="post-title" className="cartouche__title">
               Sailing&nbsp;101
             </h1>
