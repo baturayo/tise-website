@@ -65,6 +65,7 @@ export default defineConfig({
         blog: page('./sailing-blogs/index.html'),
         atlantic: page('./sailing-blogs/gibraltar-to-las-palmas/index.html'),
         sailing101: page('./sailing-blogs/sailing-101/index.html'),
+        gokova2017: page('./sailing-blogs/gokova-2017/index.html'),
       },
     },
   },

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { posts } from './blog/data/posts';
+import { neighbours } from './blog/lib/posts';
 import { purpose } from './data/club';
 import { publicUrl } from './lib/paths';
 import { injectRoot, pages } from './prerender';
@@ -11,6 +12,7 @@ describe('the pages, rendered at build time', () => {
       'sailing-blogs/index.html': 'Gibraltar to Las Palmas',
       'sailing-blogs/gibraltar-to-las-palmas/index.html': 'Day by day',
       'sailing-blogs/sailing-101/index.html': 'Points of sail',
+      'sailing-blogs/gokova-2017/index.html': 'Stern-to, with a line ashore',
     };
     for (const page of pages) {
       const html = page.render();
@@ -78,6 +80,13 @@ describe('the pages, rendered at build time', () => {
   it('leave other posts’ authors off the Sailing 101 page', () => {
     const page = pages.find((p) => p.file === 'sailing-blogs/sailing-101/index.html')!.render();
     expect(page).toContain('Gibraltar to Las Palmas');
+    expect(page).not.toContain('Ofluoğlu');
+  });
+
+  it('leave other posts’ authors off the Gökova page, and the site owner’s surname with them', () => {
+    const page = pages.find((p) => p.file === 'sailing-blogs/gokova-2017/index.html')!.render();
+    const { newer, older } = neighbours(posts, 'gokova-2017');
+    for (const next of [newer, older]) if (next) expect(page).toContain(next.title);
     expect(page).not.toContain('Ofluoğlu');
   });
 
