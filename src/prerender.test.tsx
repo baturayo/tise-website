@@ -11,6 +11,7 @@ describe('the pages, rendered at build time', () => {
       'sailing-blogs/index.html': 'Gibraltar to Las Palmas',
       'sailing-blogs/gibraltar-to-las-palmas/index.html': 'Day by day',
       'sailing-blogs/sailing-101/index.html': 'Points of sail',
+      'sailing-blogs/cyclades-2014/index.html': 'The plan, day by day',
     };
     for (const page of pages) {
       const html = page.render();
@@ -78,6 +79,12 @@ describe('the pages, rendered at build time', () => {
   it('leave other posts’ authors off the Sailing 101 page', () => {
     const page = pages.find((p) => p.file === 'sailing-blogs/sailing-101/index.html')!.render();
     expect(page).toContain('Gibraltar to Las Palmas');
+    expect(page).not.toContain('Ofluoğlu');
+  });
+
+  it('leave other posts’ authors off the Sailing in the Cyclades page', () => {
+    const page = pages.find((p) => p.file === 'sailing-blogs/cyclades-2014/index.html')!.render();
+    expect(page).toContain('Sailing 101');
     expect(page).not.toContain('Ofluoğlu');
   });
 

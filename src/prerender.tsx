@@ -4,6 +4,7 @@ import { App } from './App';
 import { BlogIndex } from './blog/index/BlogIndex';
 import { Post } from './blog/post/Post';
 import { Sailing101 } from './blog/sailing-101/Sailing101';
+import { Cyclades } from './blog/cyclades-2014/Cyclades';
 
 /**
  * The site's pages as built: each HTML file and its content, rendered to HTML at build time
@@ -17,6 +18,7 @@ export const pages: { file: string; render: () => string }[] = [
   { file: 'sailing-blogs/index.html', render: html(<BlogIndex />) },
   { file: 'sailing-blogs/gibraltar-to-las-palmas/index.html', render: html(<Post />) },
   { file: 'sailing-blogs/sailing-101/index.html', render: html(<Sailing101 />) },
+  { file: 'sailing-blogs/cyclades-2014/index.html', render: html(<Cyclades />) },
 ];
 
 const EMPTY_ROOT = '<div id="root"></div>';

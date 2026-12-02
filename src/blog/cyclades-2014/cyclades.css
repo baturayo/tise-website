@@ -1,0 +1,784 @@
+/*
+ * Sailing in the Cyclades: a passage plan on the chart table. The blog's chart paper and ink; the
+ * plan in pencil, the day being read in chart magenta, the wind in the blue of the sea names.
+ */
+.cy {
+  --sea: #e4eff4;
+  --wind: #2f6aa0;
+  --ok: #1d7a49;
+  --bad: #b3261e;
+  --wide: min(100% - 2 * var(--gutter), 72rem);
+}
+
+/* the cartouche's notes, one to a line on a phone: the boat's name is long */
+@media (max-width: 480px) {
+  .cy .cartouche__notes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- the sections ---------- */
+.cy-section {
+  padding: clamp(3rem, 8vw, 5rem) 0;
+  border-top: 1px solid var(--rule);
+}
+.cy-section .wrap-text > p + p,
+.cy-section .wrap-text > .cy-h3 + p {
+  margin-top: 1rem;
+}
+.cy-h3 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 2.8rem;
+  margin-bottom: 0.6rem;
+}
+.cy-after {
+  margin-top: 1rem;
+}
+.cy-aside {
+  margin-top: 1.2rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--magenta);
+  font: 0.9375rem/1.55 var(--font-body);
+  color: var(--ink-soft);
+}
+.cy-crew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9rem;
+}
+
+/* ---------- controls ---------- */
+.cy-chip {
+  font: 600 0.875rem/1.2 var(--font-body);
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+.cy-chip:hover {
+  background: var(--sea);
+}
+.cy-chip[aria-pressed='true'],
+.cy-chip[aria-checked='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.cy-seg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.cy-seg__label {
+  font: 600 0.875rem var(--font-body);
+  min-width: 3.4rem;
+}
+.cy-text-btn {
+  font: 600 0.875rem var(--font-body);
+  color: var(--magenta);
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.2rem;
+  min-height: 40px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cy-text-btn:disabled {
+  color: var(--ink-soft);
+  opacity: 0.6;
+  cursor: default;
+  text-decoration: none;
+}
+.cy-range {
+  display: grid;
+  gap: 0.25rem;
+  font-family: var(--font-body);
+}
+.cy-range__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.cy-range__label output {
+  font-weight: 500;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cy-range input {
+  width: 100%;
+  accent-color: var(--magenta);
+  min-height: 32px;
+}
+
+/* ---------- the chart: the plan in pencil, the day in magenta ---------- */
+.cy-route {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: calc(var(--upp) * 1.7px);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition:
+    stroke 0.3s,
+    stroke-opacity 0.3s;
+}
+/* drawn with pathLength 1, so one dash is the whole leg and the hero can draw it in */
+.cy-route--plan {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.cy-route--home {
+  stroke-dasharray: calc(var(--upp) * 6px) calc(var(--upp) * 5px);
+  stroke-linecap: butt;
+}
+.cy-route.is-on {
+  stroke: var(--magenta);
+  stroke-width: calc(var(--upp) * 3px);
+}
+.cy-route.is-dim {
+  stroke-opacity: 0.4;
+}
+.cy-badge {
+  transform: scale(var(--upp));
+  transition: opacity 0.3s;
+}
+.cy-badge circle {
+  fill: var(--magenta);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.cy-badge text {
+  font: 700 11px var(--font-body);
+  fill: #fff;
+}
+.cy-badge.is-dim {
+  opacity: 0.45;
+}
+.cy-badge.is-dim circle {
+  fill: var(--pencil);
+}
+.cy-home-note.is-dim {
+  opacity: 0.45;
+}
+.cy-port--home .pc__port-mark {
+  stroke: var(--ink-soft);
+  stroke-width: 6;
+}
+.pc__svg[data-far] .cy-minor {
+  display: none;
+}
+.cy-wind__arrow {
+  transform: rotate(var(--dir)) scale(var(--upp));
+}
+.cy-wind__arrow path {
+  fill: none;
+  stroke: var(--wind);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-opacity: 0.75;
+}
+.cy-wind__arrow .cy-wind__head {
+  fill: var(--wind);
+  fill-opacity: 0.75;
+  stroke: none;
+}
+
+/* ---------- the plan, day by day ---------- */
+.cy-plan {
+  width: var(--wide);
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(17rem, 1fr);
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.cy-plan__chart {
+  position: sticky;
+  top: 1rem;
+  height: min(38rem, 80svh);
+  box-shadow: 0 0 0 1px var(--rule);
+  background: var(--shoal);
+}
+.cy-plan__chart .pc {
+  height: 100%;
+}
+.cy-plan__panel {
+  display: grid;
+  gap: 1.1rem;
+}
+.cy-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.cy-plan__now {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.8rem;
+}
+.cy-plan__when {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.cy-plan__n {
+  color: var(--magenta);
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+.cy-plan__title {
+  margin-top: 0.15rem;
+  font: 500 1.75rem/1.15 var(--font-display);
+}
+.cy-plan__text {
+  margin-top: 0.5rem;
+  font: 1.0625rem/1.5 var(--font-display);
+}
+.cy-facts {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.6rem;
+}
+.cy-facts dt {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.cy-facts dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cy-legs {
+  margin-top: 0.9rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.cy-legs th,
+.cy-legs td {
+  text-align: left;
+  padding: 0.35rem 0.5rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.cy-legs thead th {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  border-bottom-color: var(--ink);
+}
+.cy-legs tbody th {
+  font-weight: 700;
+  color: var(--magenta);
+}
+.cy-legs tr.is-upwind td:last-child {
+  font-weight: 650;
+}
+.cy-plan__wind {
+  margin-top: 0.9rem;
+}
+.cy-plan__wind strong {
+  font-weight: 650;
+  color: var(--wind);
+}
+.cy-plan__controls {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+.cy-plan__note {
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 860px) {
+  .cy-plan {
+    grid-template-columns: 1fr;
+  }
+  .cy-plan__chart {
+    position: relative;
+    top: auto;
+    height: min(24rem, 70svh);
+  }
+}
+@media (max-width: 420px) {
+  .cy-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- four ways to spend the week ---------- */
+.cy-routes {
+  list-style: none;
+  padding: 0;
+  width: var(--wide);
+  margin: 1.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+.cy-routes__item {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.7rem;
+}
+.cy-routes__item.is-plan {
+  border-top-color: var(--magenta);
+}
+.cy-routes__name {
+  font: 500 1.35rem/1.2 var(--font-display);
+}
+.cy-routes__source {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+.cy-routes__days {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.7rem;
+  counter-reset: day;
+}
+.cy-routes__days li {
+  counter-increment: day;
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  column-gap: 0.4rem;
+  padding: 0.25rem 0 0.35rem;
+}
+.cy-routes__days li::before {
+  content: counter(day);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cy-routes__miles {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cy-routes__bar {
+  grid-column: 2 / -1;
+  height: 3px;
+  margin-top: 0.2rem;
+  background: var(--pencil);
+  opacity: 0.35;
+}
+.cy-routes__days li.is-longest .cy-routes__bar {
+  background: var(--magenta);
+  opacity: 0.8;
+}
+.cy-routes__total {
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 650;
+}
+
+/* ---------- the boat ---------- */
+.cy-spec {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--ink);
+  font: 0.9375rem/1.45 var(--font-body);
+}
+.cy-spec > div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cy-spec dt {
+  font-weight: 650;
+}
+.cy-spec dd {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 420px) {
+  .cy-spec > div {
+    grid-template-columns: 1fr;
+    gap: 0.05rem;
+  }
+}
+
+/* ---------- the meltemi on the Beaufort scale ---------- */
+.cy-meltemi {
+  width: min(100% - 2 * var(--gutter), 46rem);
+  margin: 1.8rem auto 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.cy-meltemi__months .cy-chip {
+  min-width: 3.4rem;
+}
+.cy-meltemi__text {
+  margin-top: 0.9rem;
+  min-height: 3em;
+}
+.cy-meltemi__text strong {
+  font-weight: 650;
+}
+.cy-scale {
+  margin-top: 1rem;
+}
+.cy-scale__bands,
+.cy-scale__forces {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 3px;
+}
+.cy-scale__bands {
+  min-height: 1.6rem;
+  align-items: end;
+  margin-bottom: 4px;
+}
+.cy-scale__band {
+  grid-row: 1;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: #fff;
+  background: var(--magenta);
+  border-radius: 3px 3px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cy-scale__band--rare {
+  background: rgb(163 22 110 / 0.55);
+}
+.cy-scale__force {
+  min-height: 44px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid rgb(19 40 79 / 0.25);
+  border-radius: 3px;
+  background: hsl(calc(195 - var(--f) * 16.25) 68% 74%);
+  color: var(--ink);
+  font: 650 0.875rem var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.cy-scale__force:hover {
+  border-color: var(--ink);
+}
+.cy-scale__force.is-meltemi {
+  box-shadow: inset 0 -4px 0 var(--magenta);
+}
+.cy-scale__force[aria-checked='true'] {
+  border: 2px solid var(--ink);
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+}
+.cy-scale__ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+.cy-force {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem 1.1rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'name sea' 'wind sea' 'text text';
+  gap: 0.2rem 1.2rem;
+  align-items: center;
+}
+.cy-force__name {
+  grid-area: name;
+  font: 500 1.6rem/1.15 var(--font-display);
+}
+.cy-force__n {
+  display: block;
+  font: 700 0.8125rem var(--font-body);
+  color: var(--magenta);
+}
+.cy-force__wind {
+  grid-area: wind;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.cy-sea {
+  grid-area: sea;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.cy-sea__sky {
+  fill: var(--sea);
+}
+.cy-sea__water {
+  fill: #8fbad4;
+}
+.cy-sea__cap {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.cy-sea__streak {
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-opacity: 0.85;
+}
+.cy-force__sea {
+  grid-area: text;
+  margin-top: 0.6rem;
+}
+.cy-force__label {
+  font-weight: 650;
+  margin-right: 0.3rem;
+}
+@media (max-width: 480px) {
+  .cy-force {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'name' 'wind' 'sea' 'text';
+  }
+  .cy-scale__force {
+    font-size: 0.75rem;
+  }
+  .cy-scale__bands,
+  .cy-scale__forces {
+    gap: 2px;
+  }
+}
+
+/* three points side by side */
+.cy-cards {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  font-family: var(--font-body);
+}
+.cy-cards__item {
+  padding-top: 0.7rem;
+  border-top: 2px solid var(--ink);
+}
+.cy-cards__title {
+  font-weight: 650;
+  font-size: 0.9375rem;
+}
+.cy-cards__text {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .cy-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- where to stop ---------- */
+.cy-harbours {
+  list-style: none;
+  padding: 0;
+  width: var(--wide);
+  margin: 1.8rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.8rem 2.2rem;
+}
+.cy-harbours__item {
+  border-top: 2px solid var(--ink);
+  padding-top: 0.7rem;
+}
+.cy-harbours__island {
+  font: 700 0.8125rem var(--font-body);
+  color: var(--magenta);
+  letter-spacing: 0.03em;
+}
+.cy-harbours__place {
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.cy-harbours__note {
+  margin-top: 0.6rem;
+  font: 0.9375rem/1.55 var(--font-body);
+}
+
+/* ---------- what to pack ---------- */
+.cy-check {
+  width: var(--wide);
+  margin: 1.8rem auto 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+.cy-check__head {
+  display: grid;
+  grid-template-columns: auto minmax(6rem, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--ink);
+}
+.cy-check__count {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.cy-check__bar {
+  height: 6px;
+  background: var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.cy-check__bar span {
+  display: block;
+  height: 100%;
+  background: var(--magenta);
+  transition: width 0.3s;
+}
+.cy-check__groups {
+  margin-top: 1.2rem;
+  columns: 4 13rem;
+  column-gap: 2rem;
+}
+.cy-check__group {
+  break-inside: avoid;
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.cy-check__group legend {
+  padding: 0;
+  font-weight: 650;
+  margin-bottom: 0.3rem;
+}
+.cy-check__of {
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  margin-left: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.cy-check__group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+.cy-check__item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.3rem 0;
+  min-height: 32px;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  line-height: 1.35;
+}
+.cy-check__item input {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0.12rem 0 0;
+  accent-color: var(--magenta);
+}
+.cy-check__item input:checked + span {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: rgb(163 22 110 / 0.6);
+}
+@media (max-width: 480px) {
+  .cy-check__head {
+    grid-template-columns: 1fr auto;
+  }
+  .cy-check__bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---------- knowledge check ---------- */
+.cy-check-section {
+  background: #fff;
+}
+.cy-quiz {
+  margin-top: 1.4rem;
+  font-family: var(--font-body);
+}
+.cy-quiz__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: q;
+  border-top: 1px solid var(--ink);
+}
+.cy-quiz__item {
+  counter-increment: q;
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.cy-quiz__q {
+  font: 500 1.2rem/1.35 var(--font-display);
+}
+.cy-quiz__q::before {
+  content: counter(q) '. ';
+  color: var(--magenta);
+  font: 650 0.9375rem var(--font-body);
+}
+.cy-quiz__options {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.cy-quiz__option.is-right {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #fff;
+}
+.cy-quiz__option.is-wrong {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #fff;
+}
+.cy-quiz__option.is-dim {
+  opacity: 0.5;
+}
+.cy-quiz__why {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.cy-quiz__why:empty {
+  display: none;
+}
+.cy-quiz__score {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- less motion ---------- */
+.cy-chart.is-still .cy-route,
+.cy-chart.is-still .cy-badge {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cy-route,
+  .cy-badge,
+  .cy-check__bar span {
+    transition: none;
+  }
+}

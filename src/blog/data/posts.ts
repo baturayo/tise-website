@@ -40,4 +40,15 @@ export const posts: BlogPost[] = [
     summary:
       'The TISE classroom for beginners, made interactive: name the parts of a yacht, trim a sail, steer round the wind, measure a passage, read the buoys and decide who gives way. With a quiz at the end.',
   },
+  {
+    slug: 'cyclades-2014',
+    title: 'Sailing in the Cyclades',
+    // the first day of the charter, from the briefing's cover
+    date: '2014-04-26',
+    when: 'April 2014',
+    published: '2026-12-02',
+    author: 'Serdar Bilgiç',
+    summary:
+      'A week’s charter from Athens into the northern Cyclades, from the crew’s briefing: the route day by day on a chart, the meltemi on the Beaufort scale, the harbours, and a packing checklist to tick off.',
+  },
 ];

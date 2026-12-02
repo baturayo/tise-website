@@ -22,6 +22,20 @@ function AtlanticThumb() {
 const THUMBS: Record<string, () => ReactNode> = {
   'gibraltar-to-las-palmas': () => <AtlanticThumb />,
   'sailing-101': () => <img className="bi__photo" src="sailing-101/hero-800.jpg" width={800} height={533} alt="" loading="lazy" decoding="async" />,
+  // a chart drawn wide (3:2) and cropped to the card's 10:9, so drawn wider than the card
+  'cyclades-2014': () => (
+    <img
+      className="bi__photo"
+      src="cyclades-2014/hero-800.jpg"
+      srcSet="cyclades-2014/hero-800.jpg 800w, cyclades-2014/hero-1600.jpg 1600w"
+      sizes="(max-width: 760px) 170vw, 60rem"
+      width={800}
+      height={533}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  ),
 };
 
 /** The blog's front page: its posts, newest first. */
