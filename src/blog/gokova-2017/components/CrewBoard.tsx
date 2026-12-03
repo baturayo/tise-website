@@ -23,7 +23,7 @@ export function CrewBoard() {
       <p className="gk-crew__sum" aria-live="polite">
         {who
           ? `${who}: ${count(theirs.length)}, ${theirs.map((j) => j.name.toLowerCase()).join(', ')}.`
-          : `${word(crew.length).replace(/^./, (c) => c.toUpperCase())} crew, ${count(jobs.length)}, ${sizes} to a job. Pick a name.`}
+          : `${count(jobs.length).replace(/^./, (c) => c.toUpperCase())}, ${sizes} to a job. Pick a name.`}
       </p>
       <ul className="gk-crew__jobs">
         {jobs.map((j) => {

@@ -12,7 +12,7 @@ import { Quiz } from './components/Quiz';
 import { ReefGauge } from './components/ReefGauge';
 import { RoutePlanner } from './components/RoutePlanner';
 import { SternTo } from './components/SternTo';
-import { crew, days, farewell, otherJobs, packing, questions, safety } from './content';
+import { days, farewell, otherJobs, packing, questions, safety } from './content';
 import { heroBox } from './gulf';
 
 const ROOT = '../../';
@@ -101,10 +101,6 @@ export function Gokova2017() {
                 <dd>Six</dd>
               </div>
               <div>
-                <dt>Crew</dt>
-                <dd>Six</dd>
-              </div>
-              <div>
                 <dt>Words</dt>
                 <dd>{questions.length} to learn</dd>
               </div>
@@ -129,10 +125,6 @@ export function Gokova2017() {
             <div>
               <dt>When</dt>
               <dd>12–19 August 2017</dd>
-            </div>
-            <div>
-              <dt>Crew</dt>
-              <dd>{`${crew.slice(0, -1).join(', ')} and ${crew[crew.length - 1]}`}</dd>
             </div>
           </dl>
           <p>

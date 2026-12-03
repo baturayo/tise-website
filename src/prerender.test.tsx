@@ -103,6 +103,12 @@ describe('the pages, rendered at build time', () => {
     });
   }
 
+  it('leave the crew list and the crew count off the Gökova post’s facts', () => {
+    const page = pages.find((p) => p.file === 'sailing-blogs/gokova-2017/index.html')!.render();
+    expect(page).not.toMatch(/<dt>Crew<\/dt>/);
+    expect(page).toContain('Seven jobs, two to a job. Pick a name.');
+  });
+
   it('call the blog TISE Sailing Academy & Notes, in the menus and on its pages', () => {
     const name = 'TISE Sailing Academy &amp; Notes';
     const render = (file: string) => pages.find((p) => p.file === file)!.render();
