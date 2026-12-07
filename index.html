@@ -51,6 +51,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- A link straight to a section (/#voyage) jumps there now, while the page is still hidden and
+         the browser won't, so the page opens there even if the app is slow; the app then keeps it
+         there (src/lib/hashScroll.ts) -->
+    <script>(function(){var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){var s=document.documentElement.style;s.scrollBehavior='auto';t.scrollIntoView();s.scrollBehavior=''}})()</script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

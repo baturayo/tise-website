@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Nav, sectionIds, type SectionId } from './components/Nav';
 import { ScrollTrigger, useReducedMotion } from './hooks/motion';
 import { toISODate } from './lib/calendar';
+import { settleAtHash } from './lib/hashScroll';
 import { pickActive } from './lib/sections';
 import { Hero } from './sections/Hero';
 import { Cabin } from './sections/Cabin';
@@ -43,16 +44,10 @@ export function App() {
     };
   }, []);
 
-  // positions change once web fonts arrive; then honour a link straight to a section (/#voyage)
-  useEffect(() => {
-    const settle = async () => {
-      await document.fonts?.ready;
-      ScrollTrigger.refresh();
-      const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
-      if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
-    };
-    settle();
-  }, []);
+  // positions change once web fonts arrive and the page has loaded; and a link straight to a section
+  // (/#voyage) opens there: before the page is first shown (the hero's pin is in place by then, as
+  // its effect runs first), and again after each of those moves, until the visitor scrolls
+  useLayoutEffect(() => settleAtHash(window, () => ScrollTrigger.refresh()), []);
 
   return (
     <>
